@@ -3,7 +3,7 @@
   "mode": "mock",
   "blind_evaluated": false,
   "real_model_calls": 0,
-  "cache_sha256": "7e85995b4e7e045b0b9c22896e1b3e884bfd16786eccaa78ca47ec4739856666",
+  "extraction_sha256": "16371984e70f3b06b98b729435ae81769f15fd1f0c59eb93cf60d55f0cbf1cbf",
   "config": {
     "fixtures_sha256": "654a59df64bc7c6b65191e87a14893edf6811eae19eeee5031b2f5a32a8af2c5",
     "mode": "mock",
@@ -15,7 +15,7 @@
       "max_age_seconds": 20
     },
     "prompt_sha256": "06dba1777249439a89a70f408c287b12e06f0ac5c67372f57aad989f37b27138",
-    "rules": "fixed-d-v2",
+    "rules": "fixed-d-v3",
     "tariff": "mock-cny-v1",
     "temperature": 0,
     "timeout_ms": 3000

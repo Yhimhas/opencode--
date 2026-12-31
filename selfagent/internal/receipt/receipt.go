@@ -12,12 +12,13 @@ import (
 )
 
 const (
-	Pending      = "pending"
-	Processing   = "processing"
-	Waiting      = "waiting_review"
-	Completed    = "completed"
-	Rejected     = "rejected"
-	RulesVersion = "fixed-d-v2"
+	Pending          = "pending"
+	Processing       = "processing"
+	Waiting          = "waiting_review"
+	Completed        = "completed"
+	Rejected         = "rejected"
+	PairRulesVersion = "fixed-d-v2" // Frozen single-reader diagnostics and prior pair checks.
+	RulesVersion     = "fixed-d-v3"
 )
 
 type Evidence struct {
@@ -68,15 +69,17 @@ type Assessment struct {
 }
 
 type State struct {
-	Rules      string          `json:"rules"`
-	Width      int             `json:"width"`
-	Height     int             `json:"height"`
-	OCR        *Extraction     `json:"ocr,omitempty"`
-	VLM        *Extraction     `json:"vlm,omitempty"`
-	Billing    *billing.Ledger `json:"mock_billing,omitempty"`
-	Assessment *Assessment     `json:"assessment,omitempty"`
-	Review     *Review         `json:"review,omitempty"`
-	Result     *Values         `json:"result,omitempty"`
+	Rules          string          `json:"rules"`
+	Width          int             `json:"width"`
+	Height         int             `json:"height"`
+	OCR            *Extraction     `json:"ocr,omitempty"`
+	VLM            *Extraction     `json:"vlm,omitempty"`
+	NumberEvidence *NumberEvidence `json:"number_evidence,omitempty"`
+	ImageExpired   bool            `json:"image_expired_at_check,omitempty"`
+	Billing        *billing.Ledger `json:"mock_billing,omitempty"`
+	Assessment     *Assessment     `json:"assessment,omitempty"`
+	Review         *Review         `json:"review,omitempty"`
+	Result         *Values         `json:"result,omitempty"`
 }
 
 type Job struct {
@@ -137,6 +140,8 @@ func sameRow(a, b [4]int) bool {
 	return a[1]+a[3] > b[1] && b[1]+b[3] > a[1]
 }
 
+// Verify runs the pair checks. Only Job.DecideWithImage or Job.Decide can
+// authorize release after independent number verification.
 func Verify(ocr, vlm Extraction, w, h int) Assessment {
 	a := Assessment{Reasons: []string{}}
 	if ocr.Error != "" || vlm.Error != "" || ocr.Version == "" || vlm.Version == "" {
@@ -199,9 +204,39 @@ func Verify(ocr, vlm Extraction, w, h int) Assessment {
 	return a
 }
 
-func (j *Job) Decide() {
+// Decide replays saved evidence. Missing evidence cannot authorize release.
+func (j *Job) Decide() { j.decide(nil, false) }
+
+func (j *Job) DecideWithImage(data []byte) { j.decide(data, true) }
+
+func (j *Job) decide(data []byte, fresh bool) {
+	if j.State.ImageExpired {
+		j.State.NumberEvidence = nil
+		j.State.Assessment = &Assessment{Reasons: []string{"image_expired"}}
+		j.State.Result = nil
+		j.Status = Waiting
+		return
+	}
 	a := Verify(*j.State.OCR, *j.State.VLM, j.State.Width, j.State.Height)
+	if fresh {
+		j.State.NumberEvidence = nil
+	}
+	if len(a.Reasons) == 0 && a.Candidate != nil {
+		if fresh {
+			box := j.State.OCR.Fields["number"].Box
+			j.State.NumberEvidence = ReadNumber(data, box, j.State.Width, j.State.Height)
+		}
+		if reason := j.State.numberIssue(a.Candidate.Number); reason != "" {
+			for i := range a.Checks {
+				if a.Checks[i].Field == "number" {
+					a.Checks[i].Reasons = append(a.Checks[i].Reasons, reason)
+				}
+			}
+			a.Reasons = append(a.Reasons, "number."+reason)
+		}
+	}
 	j.State.Assessment = &a
+	j.State.Result = nil
 	j.Status = Waiting
 	if len(a.Reasons) == 0 && a.Candidate != nil {
 		j.Status = Completed

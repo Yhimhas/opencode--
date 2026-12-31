@@ -64,7 +64,7 @@ node scripts/week2/mock.mjs --check
 
 第一条命令重新执行合成 mock 并与缓存回放对比，第二条只回放。实验增加的固定响应仅用于对照命令。
 
-在仓库根目录执行 `npm run selfagent:faults`，或在当前项目目录执行 `node --test scripts/week2/mock-faults.test.mjs`，可复测 [11 个异常场景](eval/week2/mock.md#异常回归)。两路票号和原文同时出错且格式合法时，D 仍可能错放。
+在仓库根目录执行 `npm run selfagent:faults`，或在当前项目目录执行 `node --test scripts/week2/mock-faults.test.mjs`，可复测 [11 个异常场景](eval/week2/mock.md#异常回归)。D 组在放行前独立检查原图中的票号数字。两路把 `000123` 同时读成 `000128` 的用例已转人工复核。字母票号和无法辨认的字形也会送审，详见[适用范围和覆盖率](eval/week2/mock.md#票号原图校验)。
 
 ## 第二周字段映射与规则
 

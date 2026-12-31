@@ -37,7 +37,7 @@ func TestCaptureReplayAndBudget(t *testing.T) {
 		t.Fatal(live[0], s)
 	}
 
-	cached := []ticket{{ID: "normal", Snapshot: s, A: a}}
+	cached := []ticket{{ID: "normal", Snapshot: s, A: a, Image: image}}
 	// A changed budget cannot trigger a new dispatch on replay.
 	cfg.Plan.Budget = 0
 	replayed, err := compare(ctx, cfg, cached, true)

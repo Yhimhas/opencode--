@@ -57,7 +57,7 @@ func setupMock(t *testing.T, db store.Store, options map[string]string) (store.I
 	}
 	ocr := (extract.FixtureVLM{}).Read(t.Context(), img)
 	in := store.Input{Job: receipt.Job{ID: uuid.NewString(), Version: 1, Status: receipt.Pending, State: receipt.State{
-		Width: 600, Height: 400, Rules: receipt.RulesVersion, OCR: &ocr, Billing: billing.New(c.Plan, now),
+		Width: 560, Height: 360, Rules: receipt.RulesVersion, OCR: &ocr, Billing: billing.New(c.Plan, now),
 	}}, Key: uuid.NewString(), Digest: extract.Digest(img), Image: img, Expires: time.Now().Add(time.Hour)}
 	if _, err = db.Create(t.Context(), in); err != nil {
 		t.Fatal(err)

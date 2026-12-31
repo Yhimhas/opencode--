@@ -101,8 +101,11 @@ test("offline fault suite: one mock dispatch per case, identical read-only repla
       assert.deepEqual(scored[i].same_wrong, [id === "shared-amount" ? "paid" : "number"]);
       if (id === "shared-amount") assert.deepEqual(d, ["paid.discount_mismatch"]);
       if (id === "stale-source") assert.deepEqual(d, ["number.invalid_source"]);
-      // Known blind spot: a consistent but wrong ID. Never pass truth into D.
-      if (id === "shared-number") assert.deepEqual(d, []);
+      if (id === "shared-number") {
+        assert.equal(b.fields.number.raw, "000128");
+        assert.equal(row.number_evidence.digits, "000123");
+        assert.deepEqual(d, ["number.pixel_mismatch"]);
+      }
     });
   }
 
@@ -111,8 +114,9 @@ test("offline fault suite: one mock dispatch per case, identical read-only repla
   assert.deepEqual(summary.B.errors, { vlm_timeout: 1, vlm_invalid_response: 3 });
   assert.equal(summary.same_wrong_tickets, 3);
   assert.equal(summary.C.wrong_release, 3);
-  assert.equal(summary.D.reviewed, 10);
-  assert.equal(summary.D.wrong_release, 1);
+  assert.equal(summary.D.reviewed, 11);
+  assert.equal(summary.D.wrong_release, 0);
+  assert.equal(summary.D.wrong_release_rate, null);
   assert.equal(summary.D.false_blocks, 1);
   assert.equal(summary.mock_calls, 11);
   assert.equal(summary.mock_charged_cents, 40);

@@ -18,7 +18,7 @@ func main() {
 	for i, x := range batch {
 		rows[i] = append([]string{}, receipt.RuleIssues(x)...)
 	}
-	if err := json.NewEncoder(os.Stdout).Encode(map[string]any{"rules": receipt.RulesVersion, "issues": rows}); err != nil {
+	if err := json.NewEncoder(os.Stdout).Encode(map[string]any{"rules": receipt.PairRulesVersion, "issues": rows}); err != nil {
 		log.Fatal("could not write checks")
 	}
 }

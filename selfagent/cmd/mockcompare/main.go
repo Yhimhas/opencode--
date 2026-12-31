@@ -47,10 +47,11 @@ type snapshot struct {
 }
 
 type result struct {
-	ID       string    `json:"id"`
-	Snapshot *snapshot `json:"snapshot"`
-	C        []string  `json:"c"`
-	D        []string  `json:"d"`
+	ID       string                  `json:"id"`
+	Snapshot *snapshot               `json:"snapshot"`
+	Number   *receipt.NumberEvidence `json:"number_evidence,omitempty"`
+	C        []string                `json:"c"`
+	D        []string                `json:"d"`
 }
 
 func newWorker(ctx context.Context, db store.Store, cfg provider.Config) (*workflow.Worker, error) {
@@ -107,13 +108,13 @@ func capture(ctx context.Context, db store.Store, worker *workflow.Worker, plan 
 	}
 	s := &snapshot{Width: size.Width, Height: size.Height, B: *j.State.VLM, Calls: l.Calls,
 		Status: l.Status, Reserved: l.ReservedCents, Charged: l.Charged, Held: l.Held, Usage: l.Usage}
-	return &result{ID: t.ID, Snapshot: s, C: receipt.CandidateIssues(s.B), D: j.State.Assessment.Reasons}, nil
+	return &result{ID: t.ID, Snapshot: s, Number: j.State.NumberEvidence, C: receipt.CandidateIssues(s.B), D: j.State.Assessment.Reasons}, nil
 }
 
 func compare(ctx context.Context, cfg provider.Config, batch []ticket, replay bool) ([]result, error) {
 	seen := map[string]bool{}
 	for _, t := range batch {
-		if t.ID == "" || seen[t.ID] || (t.Snapshot != nil) != replay || (len(t.Image) != 0) == replay {
+		if t.ID == "" || seen[t.ID] || (t.Snapshot != nil) != replay || len(t.Image) == 0 {
 			return nil, errors.New("unexpected input or duplicate case")
 		}
 		seen[t.ID] = true
@@ -133,8 +134,14 @@ func compare(ctx context.Context, cfg provider.Config, batch []ticket, replay bo
 		var row *result
 		if replay {
 			s := t.Snapshot
-			d := receipt.Verify(t.A, s.B, s.Width, s.Height)
-			row = &result{ID: t.ID, Snapshot: s, C: receipt.CandidateIssues(s.B), D: d.Reasons}
+			size, _, err := image.DecodeConfig(bytes.NewReader(t.Image))
+			if err != nil || size.Width != s.Width || size.Height != s.Height {
+				return nil, errors.New("incompatible image for cached extractions")
+			}
+			// Re-evaluate D against the original, without creating a reader or worker.
+			j := receipt.Job{State: receipt.State{OCR: &t.A, VLM: &s.B, Width: s.Width, Height: s.Height}}
+			j.DecideWithImage(t.Image)
+			row = &result{ID: t.ID, Snapshot: s, Number: j.State.NumberEvidence, C: receipt.CandidateIssues(s.B), D: j.State.Assessment.Reasons}
 		} else {
 			var err error
 			row, err = capture(ctx, db, worker, cfg.Plan, t)

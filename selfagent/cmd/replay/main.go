@@ -24,7 +24,7 @@ func main() {
 		log.Fatal("expected a compatible snapshot with both extractions and an assessment")
 	}
 	recorded := job.State.Assessment
-	replay := receipt.Job{State: receipt.State{Width: job.State.Width, Height: job.State.Height, OCR: job.State.OCR, VLM: job.State.VLM}}
+	replay := receipt.Job{State: job.State}
 	replay.Decide()
 	if !reflect.DeepEqual(replay.State.Assessment, recorded) {
 		log.Fatal("assessment mismatch")

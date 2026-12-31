@@ -12,7 +12,7 @@ const output = join(project, "eval/week2");
 const json = async (path) => JSON.parse(await readFile(path, "utf8"));
 const digest = (x) => hash(JSON.stringify(x));
 
-async function inputs(privateSet) {
+export async function inputs(privateSet) {
   if (!privateSet) {
     const items = await json(join(project, "eval/ocr-cases.json"));
     assert.deepEqual(
@@ -58,7 +58,8 @@ export function run(batch, cache, { faults = false } = {}) {
   const input = batch.map(({ sample, a, image }, i) => ({
     id: sample.id,
     a,
-    ...(cache ? { snapshot: cache[i] } : { image: image.toString("base64") }),
+    image: image.toString("base64"),
+    snapshot: cache?.[i],
   }));
   const p = spawnSync("go", args, {
     cwd: project,
@@ -118,7 +119,12 @@ async function main() {
   assert.equal(cache.source, source, "A or input images changed");
   assert.equal(cache.snapshots.length, batch.length);
   const replay = run(batch, cache.snapshots);
-  assert.equal(digest(cache.config), digest(replay.config), "mock configuration changed");
+  // D is downstream of the cached extractions. Its version is frozen in the
+  // report, separately from the input, B transport and billing snapshots.
+  const { rules: captureRules, ...captured } = cache.config;
+  const { rules: currentRules, ...active } = replay.config;
+  assert.ok(captureRules === "fixed-d-v2" || captureRules === currentRules);
+  assert.deepEqual(captured, active, "mock configuration changed");
   if (fresh) assert.equal(digest(fresh), digest(replay), "capture and replay differ");
 
   const groups = {};
@@ -149,7 +155,7 @@ async function main() {
     mode: "mock",
     blind_evaluated: false,
     real_model_calls: 0,
-    cache_sha256: hash(stored),
+    extraction_sha256: digest({ source, config: captured, snapshots: cache.snapshots }),
     config: replay.config,
     splits: {},
   };

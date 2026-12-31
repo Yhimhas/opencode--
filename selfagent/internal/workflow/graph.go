@@ -50,7 +50,7 @@ func New(ctx context.Context, db store.Store, ocr, vlm extract.Reader) (*Worker,
 			r.job.State.VLM = &out
 			return db.Save(ctx, &r.job)
 		}},
-		{"verify", func(ctx context.Context, r *run) error { r.job.Decide(); return db.Save(ctx, &r.job) }},
+		{"verify", func(ctx context.Context, r *run) error { r.job.DecideWithImage(r.image); return db.Save(ctx, &r.job) }},
 	}
 	prev := compose.START
 	for _, step := range steps {
@@ -93,16 +93,16 @@ func (w *Worker) Step(ctx context.Context) error {
 		r.job.Decide()
 		return w.db.Save(ctx, &r.job)
 	}
-	if j.State.OCR == nil || j.State.VLM == nil {
-		r.image, err = w.db.Image(ctx, j.ID)
-		if errors.Is(err, store.ErrNotFound) {
-			r.job.Status = receipt.Waiting
-			r.job.State.Assessment = &receipt.Assessment{Reasons: []string{"image_expired"}}
-			return w.db.Save(ctx, &r.job)
-		}
-		if err != nil {
-			return err
-		}
+	// Even after both readers committed, the final pixel check needs the original.
+	// A resumed worker must never reissue either completed extraction.
+	r.image, err = w.db.Image(ctx, j.ID)
+	if errors.Is(err, store.ErrNotFound) {
+		r.job.State.ImageExpired = true
+		r.job.Decide()
+		return w.db.Save(ctx, &r.job)
+	}
+	if err != nil {
+		return err
 	}
 	_, err = w.graph.Invoke(ctx, r)
 	return err
