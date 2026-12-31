@@ -10,7 +10,7 @@ import (
 	"testing"
 )
 
-// Reproduce every reference mask from non-number rows, without OCR or model output.
+// Reproduce the light digit masks from non-number rows without OCR or model output.
 func TestDigitMaskSources(t *testing.T) {
 	const normal = "normal.png"
 	const inline = "ocr/inline.png"
@@ -99,7 +99,7 @@ func TestNumberPixels(t *testing.T) {
 			j := numberJob(tt.raw, tt.box)
 			j.DecideWithImage(tt.data)
 			e := j.State.NumberEvidence
-			if e == nil || e.Digits != tt.reading || e.Box != tt.box || e.Version != numberVersion {
+			if e == nil || e.Digits != tt.reading || e.Box != tt.box || e.Version != NumberVersion {
 				t.Fatal(e)
 			}
 			a := j.State.Assessment
@@ -135,13 +135,26 @@ func TestReplayRequiresCompatibleNumberEvidence(t *testing.T) {
 	for _, e := range []*NumberEvidence{
 		nil,
 		{Version: "other", Box: box, Digits: "000123"},
-		{Version: numberVersion, Box: [4]int{300, 272, 100, 36}, Digits: "000123"},
+		{Version: NumberVersion, Box: [4]int{300, 272, 100, 36}, Digits: "000123"},
 	} {
 		j := numberJob("000123", box)
 		j.State.NumberEvidence = e
 		j.Decide()
 		if j.Status != Waiting || j.State.Result != nil || !slices.Contains(j.State.Assessment.Reasons, "number.pixel_unverified") {
 			t.Fatal(j)
+		}
+	}
+}
+
+func TestReplayLegacyDigitsOnly(t *testing.T) {
+	box := [4]int{300, 128, 100, 36}
+	for _, raw := range []string{"000123", "00X123"} {
+		j := numberJob(raw, box)
+		j.State.NumberEvidence = &NumberEvidence{Version: previousNumberVersion, Box: box, Digits: raw}
+		j.Decide()
+		if raw == "000123" && j.Status != Completed ||
+			raw == "00X123" && (j.Status != Waiting || !slices.Contains(j.State.Assessment.Reasons, "number.pixel_unsupported")) {
+			t.Fatal(raw, j.Status, j.State.Assessment)
 		}
 	}
 }

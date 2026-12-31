@@ -1,0 +1,34 @@
+{
+  "version": "glyph-mask-v2",
+  "alphabet": "0123456789XAHT",
+  "groups": {
+    "dev": {
+      "total": 30,
+      "no_number": 2,
+      "unsupported": 6,
+      "unverified": 8,
+      "conflict": 0,
+      "supported_correct": 14,
+      "supported_wrong": 0,
+      "correct_ocr": 24,
+      "unconfirmed_correct": 10,
+      "correct_mixed": 9,
+      "supported_correct_mixed": 6,
+      "wrong_pixel_readings": 0
+    },
+    "trap": {
+      "total": 12,
+      "no_number": 4,
+      "unsupported": 0,
+      "unverified": 2,
+      "conflict": 0,
+      "supported_correct": 6,
+      "supported_wrong": 0,
+      "correct_ocr": 8,
+      "unconfirmed_correct": 2,
+      "correct_mixed": 0,
+      "supported_correct_mixed": 0,
+      "wrong_pixel_readings": 0
+    }
+  }
+}

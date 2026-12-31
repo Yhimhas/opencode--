@@ -64,7 +64,9 @@ node scripts/week2/mock.mjs --check
 
 第一条命令重新执行合成 mock 并与缓存回放对比，第二条只回放。实验增加的固定响应仅用于对照命令。
 
-在仓库根目录执行 `npm run selfagent:faults`，或在当前项目目录执行 `node --test scripts/week2/mock-faults.test.mjs`，可复测 [11 个异常场景](eval/week2/mock.md#异常回归)。D 组在放行前独立检查原图中的票号数字。两路把 `000123` 同时读成 `000128` 的用例已转人工复核。字母票号和无法辨认的字形也会送审，详见[适用范围和覆盖率](eval/week2/mock.md#票号原图校验)。
+在仓库根目录执行 `npm run selfagent:faults` 可复测 [11 个异常场景](eval/week2/mock.md#异常回归)。D 组在放行前独立读取原图票号，支持数字和大写 `X/A/H/T` 混排。双路同错、读数冲突、字形不清或含 `O` 等未支持字符时送审，保留原值。
+
+在 `selfagent/` 运行 `go test ./cmd/mockcompare -run TestThermalMock` 可离线复测褪色、模糊和混排票号。有私有数据及 OCR 缓存时，运行 `node scripts/week2/number.mjs --check` 核对[分组覆盖率](eval/week2/mock.md#票号原图校验)。两项均无需真实模型。
 
 ## 第二周字段映射与规则
 

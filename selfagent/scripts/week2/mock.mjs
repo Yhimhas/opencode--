@@ -121,8 +121,9 @@ async function main() {
   const replay = run(batch, cache.snapshots);
   // D is downstream of the cached extractions. Its version is frozen in the
   // report, separately from the input, B transport and billing snapshots.
-  const { rules: captureRules, ...captured } = cache.config;
-  const { rules: currentRules, ...active } = replay.config;
+  const { rules: captureRules, number_verifier: captureVerifier, ...captured } = cache.config;
+  const { rules: currentRules, number_verifier: currentVerifier, ...active } = replay.config;
+  assert.ok(currentVerifier && (!captureVerifier || typeof captureVerifier === "string"));
   assert.ok(captureRules === "fixed-d-v2" || captureRules === currentRules);
   assert.deepEqual(captured, active, "mock configuration changed");
   if (fresh) assert.equal(digest(fresh), digest(replay), "capture and replay differ");

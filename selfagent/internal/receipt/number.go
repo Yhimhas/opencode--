@@ -9,7 +9,8 @@ import (
 	"strings"
 )
 
-// NumberEvidence is a veto only. Its digits must never replace a candidate.
+// NumberEvidence is a veto only. Digits retains its original JSON name
+// for replay, including when a v2 reading contains uppercase letters.
 // An empty reading means the pixels could not reliably distinguish the number.
 type NumberEvidence struct {
 	Version string `json:"version"`
@@ -17,7 +18,8 @@ type NumberEvidence struct {
 	Digits  string `json:"digits,omitempty"`
 }
 
-const numberVersion = "digit-mask-v1"
+const NumberVersion = "glyph-mask-v2"
+const previousNumberVersion = "digit-mask-v1"
 
 // 8x12 binary glyphs sampled from date and amount rows of the public synthetic
 // receipts. Each byte is one row, leftmost pixel in bit 0. No ticket IDs,
@@ -148,10 +150,10 @@ func numberBand(img image.Image, box [4]int) image.Rectangle {
 // ReadNumber takes only the original bytes and location. It never sees either
 // proposed number, the expected length, OCR lines or the candidate text.
 func ReadNumber(data []byte, box [4]int, width, height int) *NumberEvidence {
-	return &NumberEvidence{Version: numberVersion, Box: box, Digits: readDigits(data, box, width, height)}
+	return &NumberEvidence{Version: NumberVersion, Box: box, Digits: readNumber(data, box, width, height)}
 }
 
-func readDigits(data []byte, box [4]int, width, height int) string {
+func readNumber(data []byte, box [4]int, width, height int) string {
 	if !validBox(box, width, height) || height < 1 || width > 12000000/height || len(data) > 5<<20 {
 		return ""
 	}
@@ -163,6 +165,11 @@ func readDigits(data []byte, box [4]int, width, height int) string {
 	if err != nil {
 		return ""
 	}
+	original := readDigits(img, box, width, height)
+	return thermalNumber(img, box, original)
+}
+
+func readDigits(img image.Image, box [4]int, width, height int) string {
 	band := numberBand(img, box)
 	if band.Empty() {
 		return ""
@@ -174,7 +181,7 @@ func readDigits(data []byte, box [4]int, width, height int) string {
 		return ""
 	}
 	var out strings.Builder
-	var glyph image.Rectangle
+	var glyph, extent image.Rectangle
 	for col := x - pad; col < x+w+pad; col++ {
 		dark := false
 		for row := y - 1; row <= y+h; row++ {
@@ -191,7 +198,7 @@ func readDigits(data []byte, box [4]int, width, height int) string {
 			glyph = glyph.Union(image.Rect(col, row, col+1, row+1))
 		}
 		if !dark && !glyph.Empty() {
-			if glyph.Dy()*2 < h {
+			if glyph.Dy()*2 < h || (!extent.Empty() && glyph.Min.X-extent.Max.X > h/2) {
 				return ""
 			}
 			d := digit(img, glyph)
@@ -199,18 +206,27 @@ func readDigits(data []byte, box [4]int, width, height int) string {
 				return ""
 			}
 			out.WriteByte(d)
+			extent = extent.Union(glyph)
 			glyph = image.Rectangle{}
 		}
+	}
+	roi := image.Rect(box[0], box[1], box[0]+box[2], box[1]+box[3])
+	if !spansNumber(roi, extent) {
+		return ""
 	}
 	return out.String()
 }
 
 func (s State) numberIssue(candidate string) string {
-	if strings.Trim(candidate, "0123456789") != "" {
+	e := s.NumberEvidence
+	supported := NumberAlphabet
+	if e != nil && e.Version == previousNumberVersion {
+		supported = "0123456789"
+	}
+	if strings.Trim(candidate, supported) != "" {
 		return "pixel_unsupported"
 	}
-	e := s.NumberEvidence
-	if e == nil || e.Version != numberVersion || e.Box != s.OCR.Fields["number"].Box || e.Digits == "" {
+	if e == nil || (e.Version != NumberVersion && e.Version != previousNumberVersion) || e.Box != s.OCR.Fields["number"].Box || e.Digits == "" {
 		return "pixel_unverified"
 	}
 	// Same-row boxes can still refer to different numbers in adjacent columns.

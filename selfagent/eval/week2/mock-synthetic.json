@@ -7,6 +7,7 @@
   "config": {
     "fixtures_sha256": "654a59df64bc7c6b65191e87a14893edf6811eae19eeee5031b2f5a32a8af2c5",
     "mode": "mock",
+    "number_verifier": "glyph-mask-v2",
     "plan": {
       "model": "mock-receipt",
       "budget_cents": 100,

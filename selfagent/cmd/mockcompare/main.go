@@ -185,7 +185,8 @@ func main() {
 	} else {
 		rows, err = compare(context.Background(), cfg, batch, *replay)
 		meta = map[string]any{"mode": cfg.Mode, "plan": cfg.Plan, "tariff": billing.Tariff, "timeout_ms": cfg.Timeout.Milliseconds(),
-			"rules": receipt.RulesVersion, "prompt_sha256": extract.PromptDigest(), "fixtures_sha256": extract.Digest(replies), "temperature": 0}
+			"rules": receipt.RulesVersion, "number_verifier": receipt.NumberVersion,
+			"prompt_sha256": extract.PromptDigest(), "fixtures_sha256": extract.Digest(replies), "temperature": 0}
 	}
 	if err != nil {
 		log.Fatal(err)
