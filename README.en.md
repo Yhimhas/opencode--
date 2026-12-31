@@ -10,8 +10,7 @@ This project is not built by the OpenCode team and is not affiliated with OpenCo
 本项目并非由 OpenCode 团队开发，且与 OpenCode 官方不存在隶属关系。
 ```
 
-This directory is the local OpenCode workspace entrypoint, containing the main source tree and harness assets.  
-For development in Cursor, open `opencode-src-fresh` directly.
+This repository contains the harness and OCR code. Git ignores `opencode-src-fresh`. Provide the OpenCode source tree separately for integration. Offline configuration checks run directly from this repository.
 
 ## Directory Layout
 
@@ -24,8 +23,7 @@ For development in Cursor, open `opencode-src-fresh` directly.
 From this directory:
 
 ```powershell
-cd D:\opencode--
-npm install
+npm ci
 ```
 
 Integrate harness assets (default target: `.\opencode-src-fresh\.opencode\`):
@@ -62,6 +60,18 @@ npm run harness:format:check
 # Local equivalent of CI gates
 npm run harness:ci
 ```
+
+## Offline receipt vision check
+
+```powershell
+npm run harness:vision
+```
+
+The check reads `HARNESS_CONFIG_PATH` or the [bundled JSONC file](opencode-harness-kit/config/opencode.jsonc). It does not read the local credentials file, send images, or call a model.
+
+This check targets the standard GLM endpoint `https://open.bigmodel.cn/api/paas/v4` with an optional trailing slash and the exact package `@ai-sdk/openai-compatible`. The default `glm/<id>` must be listed under `provider.glm.models`. Following the [OpenCode schema](https://opencode.ai/config.json), the selected model must declare both `image` and `text` in `modalities.input` and `text` in `modalities.output`.
+
+The bundled config lacks these declarations and should return `E_GLM_MODALITIES`. An unregistered default model returns `E_GLM_MODEL`. This optional check runs separately from CI. It cannot verify account access, actual model capabilities, or cost.
 
 ## Harness Integration and Dry Run
 

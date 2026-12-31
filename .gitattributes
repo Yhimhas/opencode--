@@ -1,0 +1,4 @@
+# Keep files checked by Prettier consistent across Windows and Linux.
+*.mjs text eol=lf
+/*.md text eol=lf
+/.github/workflows/*.yml text eol=lf

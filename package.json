@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "harness:validate": "node opencode-harness-kit/scripts/validate-all.mjs",
+    "harness:vision": "node opencode-harness-kit/scripts/check-glm-provider.mjs --vision",
     "harness:integrate": "node scripts/integrate-into-opencode.mjs",
     "harness:test": "node --test \"opencode-harness-kit/test/**/*.test.mjs\"",
     "harness:lint": "eslint \"opencode-harness-kit/scripts/**/*.mjs\" \"opencode-harness-kit/test/**/*.mjs\" \"scripts/**/*.mjs\"",

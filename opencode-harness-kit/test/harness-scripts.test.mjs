@@ -1,6 +1,6 @@
 import test from "node:test"
 import assert from "node:assert/strict"
-import { mkdtempSync, writeFileSync, existsSync } from "node:fs"
+import { mkdtempSync, writeFileSync, existsSync, rmSync } from "node:fs"
 import { join, resolve } from "node:path"
 import { tmpdir } from "node:os"
 import { spawnSync } from "node:child_process"
@@ -17,8 +17,14 @@ function runScript(scriptPath, env = {}, args = []) {
   })
 }
 
-test("check-glm-provider: valid config passes", () => {
-  const dir = mkdtempSync(join(tmpdir(), "harness-glm-ok-"))
+function tempDir(t, prefix) {
+  const dir = mkdtempSync(join(tmpdir(), prefix))
+  t.after(() => rmSync(dir, { recursive: true }))
+  return dir
+}
+
+test("check-glm-provider: valid config passes", (t) => {
+  const dir = tempDir(t, "harness-glm-ok-")
   const cfgPath = join(dir, "opencode.jsonc")
   writeFileSync(
     cfgPath,
@@ -39,8 +45,8 @@ test("check-glm-provider: valid config passes", () => {
   assert.match(result.stdout, /GLM provider config OK/)
 })
 
-test("check-glm-provider: npm mismatch fails", () => {
-  const dir = mkdtempSync(join(tmpdir(), "harness-glm-bad-"))
+test("check-glm-provider: npm mismatch fails", (t) => {
+  const dir = tempDir(t, "harness-glm-bad-")
   const cfgPath = join(dir, "opencode.jsonc")
   writeFileSync(
     cfgPath,
@@ -61,8 +67,52 @@ test("check-glm-provider: npm mismatch fails", () => {
   assert.match(result.stderr, /\[E_GLM_NPM\]/)
 })
 
-test("check-mcp-policy: invalid timeout fails", () => {
-  const dir = mkdtempSync(join(tmpdir(), "harness-mcp-bad-"))
+test("vision preflight checks only the selected model and never prints config values", (t) => {
+  const path = join(tempDir(t, "harness-vision-"), "opencode.jsonc")
+  const check = (cfg) => {
+    writeFileSync(path, typeof cfg === "string" ? cfg : JSON.stringify(cfg))
+    const result = runScript(
+      join(harnessScripts, "check-glm-provider.mjs"),
+      { HARNESS_CONFIG_PATH: path },
+      ["--vision"]
+    )
+    assert.doesNotMatch(result.stdout + result.stderr, /TEST_SECRET/)
+    return result
+  }
+  const glm = {
+    npm: "@ai-sdk/openai-compatible",
+    options: { baseURL: "https://open.bigmodel.cn/api/paas/v4" },
+    models: {
+      demo: { modalities: { input: ["text", "image"], output: ["text"] } },
+      text: { modalities: { input: ["text"], output: ["text"] } },
+      empty: {},
+    },
+  }
+  const cfg = { model: "glm/demo", provider: { glm } }
+  const ok = check(cfg)
+  assert.equal(ok.status, 0)
+  assert.match(ok.stdout, /offline only/)
+  for (const model of ["glm/text", "glm/empty", "glm/unknown", "other/demo", "glm/demo/extra"]) {
+    const result = check({ ...cfg, model })
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /\[E_GLM_(MODEL|MODALITIES)\]/)
+  }
+  for (const baseURL of [
+    "https://open.bigmodel.cn.example.org/api/paas/v4",
+    "https://open.bigmodel.cn/api/paas/v4?key=TEST_SECRET",
+    "https://open.bigmodel.cn/api/coding/paas/v4",
+    "http://open.bigmodel.cn/api/paas/v4",
+  ]) {
+    glm.options.baseURL = baseURL
+    const result = check(cfg)
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /\[E_GLM_BASEURL\]/)
+  }
+  assert.match(check('{"key":TEST_SECRET}').stderr, /\[E_JSON_PARSE\]/)
+})
+
+test("check-mcp-policy: invalid timeout fails", (t) => {
+  const dir = tempDir(t, "harness-mcp-bad-")
   const policyPath = join(dir, "servers.json")
   writeFileSync(
     policyPath,
@@ -86,8 +136,8 @@ test("check-mcp-policy: invalid timeout fails", () => {
   assert.match(result.stderr, /\[E_POLICY_TIMEOUT\]/)
 })
 
-test("validate-all: all checks pass", () => {
-  const dir = mkdtempSync(join(tmpdir(), "harness-all-ok-"))
+test("validate-all: all checks pass", (t) => {
+  const dir = tempDir(t, "harness-all-ok-")
   const cfgPath = join(dir, "opencode.jsonc")
   const policyPath = join(dir, "servers.json")
   writeFileSync(
@@ -125,8 +175,8 @@ test("validate-all: all checks pass", () => {
   assert.match(result.stdout, /validate-all: OK/)
 })
 
-test("integrate: dry-run does not write target", () => {
-  const targetRoot = mkdtempSync(join(tmpdir(), "harness-integrate-dry-"))
+test("integrate: dry-run does not write target", (t) => {
+  const targetRoot = tempDir(t, "harness-integrate-dry-")
   const result = runScript(
     join(rootScripts, "integrate-into-opencode.mjs"),
     { OPENCODE_SRC: targetRoot },
@@ -137,8 +187,8 @@ test("integrate: dry-run does not write target", () => {
   assert.equal(existsSync(join(targetRoot, ".opencode", "opencode.jsonc")), false)
 })
 
-test("integrate: normal mode writes target config", () => {
-  const targetRoot = mkdtempSync(join(tmpdir(), "harness-integrate-real-"))
+test("integrate: normal mode writes target config", (t) => {
+  const targetRoot = tempDir(t, "harness-integrate-real-")
   const result = runScript(join(rootScripts, "integrate-into-opencode.mjs"), {
     OPENCODE_SRC: targetRoot,
   })

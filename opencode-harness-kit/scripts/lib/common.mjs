@@ -13,7 +13,8 @@ export function parseJsonFile(path, { jsonc = false, label = "file" } = {}) {
     return JSON.parse(jsonc ? normalizeJsonc(raw) : raw)
   } catch (error) {
     const code = error?.name === "SyntaxError" ? "E_JSON_PARSE" : "E_FILE_READ"
-    fail(code, `${label} 读取失败: ${path}`, error)
+    // JSON.parse may quote nearby credentials in its error message.
+    fail(code, `${label} 读取失败: ${path}`, code === "E_JSON_PARSE" ? undefined : error)
   }
 }
 

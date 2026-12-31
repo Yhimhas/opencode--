@@ -10,8 +10,7 @@
 This project is not built by the OpenCode team and is not affiliated with OpenCode.
 ```
 
-这个目录是 OpenCode 的本地工作区入口，包含主源码与 harness 配套资产。  
-如果你在 Cursor 中开发，建议直接打开 `opencode-src-fresh`。
+这个仓库包含 harness 和 OCR 代码。`opencode-src-fresh` 在 Git 忽略列表中，克隆后需要另外准备 OpenCode 主源码才能运行集成脚本。离线配置检查可在仓库根目录直接执行。
 
 ## 目录说明
 
@@ -24,8 +23,7 @@ This project is not built by the OpenCode team and is not affiliated with OpenCo
 在当前目录执行：
 
 ```powershell
-cd D:\opencode--
-npm install
+npm ci
 ```
 
 合并 harness 资产（默认写入 `.\opencode-src-fresh\.opencode\`）：
@@ -62,6 +60,18 @@ npm run harness:format:check
 # 一键执行 CI 本地等价检查
 npm run harness:ci
 ```
+
+## 小票视觉配置离线检查
+
+```powershell
+npm run harness:vision
+```
+
+命令只读取 `HARNESS_CONFIG_PATH` 指定的 JSONC 配置，默认使用 [示例配置](opencode-harness-kit/config/opencode.jsonc)。不读取本机凭据文件，不发送图片，也不调用模型。
+
+此检查针对智谱标准 API。它要求 SDK 包名为 `@ai-sdk/openai-compatible`，地址为 `https://open.bigmodel.cn/api/paas/v4`，允许末尾斜杠。默认模型 `glm/<id>` 必须在 `provider.glm.models` 中声明。按 [OpenCode 配置结构](https://opencode.ai/config.json)，该模型的 `modalities.input` 应包含 `image` 和 `text`，`modalities.output` 应包含 `text`。
+
+随仓库提供的配置没有声明视觉能力，预期返回 `E_GLM_MODALITIES`。未登记默认模型时返回 `E_GLM_MODEL`。该命令独立于普通 CI，只核对配置声明，无法验证账号权限、模型实际能力或调用费用。
 
 ## Harness 集成与 dry-run
 
