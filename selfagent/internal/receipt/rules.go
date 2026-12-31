@@ -41,6 +41,28 @@ func looksLikeOZero(a, b string) bool {
 	return a != b && strings.ReplaceAll(a, "O", "0") == strings.ReplaceAll(b, "O", "0")
 }
 
+// CandidateIssues is group C. It has no OCR input or position checks.
+func CandidateIssues(x Extraction) []string {
+	issues := []string{}
+	if x.Error != "" || x.Version == "" {
+		return []string{"extraction_incomplete"}
+	}
+	if x.Scope != "single_cny_sale" {
+		issues = append(issues, "unsupported_or_unreadable")
+	}
+	issues = append(issues, RuleIssues(x)...)
+	for _, key := range []string{"date", "number", "paid"} {
+		e := x.Fields[key]
+		if fieldValue(key, e) == "" {
+			issues = append(issues, key+".missing_or_invalid")
+		}
+		if !validLabel(key, e.Label) {
+			issues = append(issues, key+".wrong_label")
+		}
+	}
+	return issues
+}
+
 // RuleIssues checks one extraction in isolation. No cross-reader completion or inferred payment.
 func RuleIssues(x Extraction) []string {
 	issues := slices.Clone(x.Issues)

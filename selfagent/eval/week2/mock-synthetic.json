@@ -1,0 +1,258 @@
+{
+  "dataset": "synthetic",
+  "mode": "mock",
+  "blind_evaluated": false,
+  "real_model_calls": 0,
+  "cache_sha256": "0cd7f8bc9f1a19b1a0d0eeb8338b3bb10505847df73c7032f56a911c503782f2",
+  "config": {
+    "fixtures_sha256": "654a59df64bc7c6b65191e87a14893edf6811eae19eeee5031b2f5a32a8af2c5",
+    "mode": "mock",
+    "plan": {
+      "model": "mock-receipt",
+      "budget_cents": 100,
+      "max_calls": 1,
+      "max_output_tokens": 512,
+      "max_age_seconds": 20
+    },
+    "prompt_sha256": "06dba1777249439a89a70f408c287b12e06f0ac5c67372f57aad989f37b27138",
+    "rules": "fixed-d-v2",
+    "tariff": "mock-cny-v1",
+    "temperature": 0,
+    "timeout_ms": 3000
+  },
+  "splits": {
+    "synthetic": {
+      "summary": {
+        "total": 5,
+        "A": {
+          "fields": {
+            "exact": 14,
+            "empty": 1
+          },
+          "readable": 4,
+          "all_exact": 4,
+          "ticket_accuracy": 1,
+          "errors": {}
+        },
+        "B": {
+          "fields": {
+            "exact": 12,
+            "wrong": 2,
+            "filled": 1
+          },
+          "readable": 4,
+          "all_exact": 2,
+          "ticket_accuracy": 0.5,
+          "errors": {}
+        },
+        "C": {
+          "released": 3,
+          "release_rate": 0.6,
+          "reviewed": 2,
+          "review_rate": 0.4,
+          "wrong_release": 1,
+          "wrong_release_rate": 0.3333333333333333,
+          "mandatory": 1,
+          "mandatory_reviewed": 1,
+          "false_blocks": 0,
+          "false_block_reasons": {},
+          "reasons": {
+            "paid.wrong_label": 1,
+            "paid.discount_mismatch": 1
+          }
+        },
+        "D": {
+          "released": 1,
+          "release_rate": 0.2,
+          "reviewed": 4,
+          "review_rate": 0.8,
+          "wrong_release": 0,
+          "wrong_release_rate": 0,
+          "mandatory": 1,
+          "mandatory_reviewed": 1,
+          "false_blocks": 1,
+          "false_block_reasons": {
+            "paid.different_rows": 1
+          },
+          "reasons": {
+            "paid.disagreement": 1,
+            "paid.wrong_label": 2,
+            "paid.different_rows": 2,
+            "number.disagreement": 1,
+            "number.o0_conflict": 1,
+            "unsupported_or_unreadable": 1,
+            "paid.discount_mismatch": 1,
+            "paid.missing_or_invalid": 1,
+            "paid.invalid_location": 1,
+            "paid.invalid_source": 1
+          }
+        },
+        "d_additional_blocks": 2,
+        "d_additional_false_blocks": 1,
+        "d_prevented_wrong_releases": 1,
+        "same_wrong_tickets": 0,
+        "mock_calls": 5,
+        "mock_charged_cents": 20,
+        "mock_held_cents": 0,
+        "standalone_mock_cents": {
+          "A": 0,
+          "B": 20,
+          "C": 20,
+          "D": 20
+        },
+        "average_mock_cents_per_b": 4,
+        "statuses": {
+          "settled": 5
+        },
+        "online_p95_ms": null
+      },
+      "cases": [
+        {
+          "id": "normal",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "B": [
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "a_error": null,
+          "b_error": null,
+          "C": [],
+          "D": [],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 4,
+          "held_cents": 0
+        },
+        {
+          "id": "conflict",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "B": [
+            "exact",
+            "exact",
+            "wrong"
+          ],
+          "a_error": null,
+          "b_error": null,
+          "C": [
+            "paid.wrong_label"
+          ],
+          "D": [
+            "paid.disagreement",
+            "paid.wrong_label",
+            "paid.different_rows"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 4,
+          "held_cents": 0
+        },
+        {
+          "id": "reordered",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "B": [
+            "exact",
+            "wrong",
+            "exact"
+          ],
+          "a_error": null,
+          "b_error": null,
+          "C": [],
+          "D": [
+            "number.disagreement",
+            "number.o0_conflict"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 4,
+          "held_cents": 0
+        },
+        {
+          "id": "inline",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "B": [
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "a_error": null,
+          "b_error": null,
+          "C": [],
+          "D": [
+            "paid.different_rows"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 4,
+          "held_cents": 0
+        },
+        {
+          "id": "missing-paid",
+          "trap": null,
+          "must_review": true,
+          "readable": false,
+          "A": [
+            "exact",
+            "exact",
+            "empty"
+          ],
+          "B": [
+            "exact",
+            "exact",
+            "filled"
+          ],
+          "a_error": null,
+          "b_error": null,
+          "C": [
+            "paid.discount_mismatch"
+          ],
+          "D": [
+            "unsupported_or_unreadable",
+            "paid.discount_mismatch",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location",
+            "paid.invalid_source"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 4,
+          "held_cents": 0
+        }
+      ]
+    }
+  }
+}

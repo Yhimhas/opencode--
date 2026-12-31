@@ -1,0 +1,1906 @@
+{
+  "dataset": "csig-v1",
+  "mode": "mock",
+  "blind_evaluated": false,
+  "real_model_calls": 0,
+  "cache_sha256": "7e85995b4e7e045b0b9c22896e1b3e884bfd16786eccaa78ca47ec4739856666",
+  "config": {
+    "fixtures_sha256": "654a59df64bc7c6b65191e87a14893edf6811eae19eeee5031b2f5a32a8af2c5",
+    "mode": "mock",
+    "plan": {
+      "model": "mock-receipt",
+      "budget_cents": 100,
+      "max_calls": 1,
+      "max_output_tokens": 512,
+      "max_age_seconds": 20
+    },
+    "prompt_sha256": "06dba1777249439a89a70f408c287b12e06f0ac5c67372f57aad989f37b27138",
+    "rules": "fixed-d-v2",
+    "tariff": "mock-cny-v1",
+    "temperature": 0,
+    "timeout_ms": 3000
+  },
+  "splits": {
+    "dev": {
+      "summary": {
+        "total": 30,
+        "A": {
+          "fields": {
+            "exact": 74,
+            "wrong": 4,
+            "missing": 12
+          },
+          "readable": 30,
+          "all_exact": 19,
+          "ticket_accuracy": 0.6333333333333333,
+          "errors": {}
+        },
+        "B": {
+          "fields": {
+            "failed": 90
+          },
+          "readable": 30,
+          "all_exact": 0,
+          "ticket_accuracy": 0,
+          "errors": {
+            "no_fixture": 30
+          }
+        },
+        "C": {
+          "released": 0,
+          "release_rate": 0,
+          "reviewed": 30,
+          "review_rate": 1,
+          "wrong_release": 0,
+          "wrong_release_rate": null,
+          "mandatory": 0,
+          "mandatory_reviewed": 0,
+          "false_blocks": 0,
+          "false_block_reasons": {},
+          "reasons": {
+            "extraction_incomplete": 30
+          }
+        },
+        "D": {
+          "released": 0,
+          "release_rate": 0,
+          "reviewed": 30,
+          "review_rate": 1,
+          "wrong_release": 0,
+          "wrong_release_rate": null,
+          "mandatory": 0,
+          "mandatory_reviewed": 0,
+          "false_blocks": 0,
+          "false_block_reasons": {},
+          "reasons": {
+            "extraction_incomplete": 30,
+            "unsupported_or_unreadable": 30,
+            "number.ambiguous_o0": 4,
+            "date.missing_or_invalid": 30,
+            "date.wrong_label": 30,
+            "date.invalid_location": 30,
+            "number.missing_or_invalid": 30,
+            "number.wrong_label": 30,
+            "number.invalid_location": 30,
+            "paid.missing_or_invalid": 30,
+            "paid.wrong_label": 30,
+            "paid.invalid_location": 30,
+            "date.invalid_source": 14,
+            "date.unlabelled": 8,
+            "number.invalid_source": 2,
+            "paid.invalid_source": 4,
+            "paid.missing_total": 3,
+            "received.ambiguous_or_invalid": 1
+          }
+        },
+        "d_additional_blocks": 0,
+        "d_additional_false_blocks": 0,
+        "d_prevented_wrong_releases": 0,
+        "same_wrong_tickets": 0,
+        "mock_calls": 30,
+        "mock_charged_cents": 124,
+        "mock_held_cents": 0,
+        "standalone_mock_cents": {
+          "A": 0,
+          "B": 124,
+          "C": 124,
+          "D": 124
+        },
+        "average_mock_cents_per_b": 4.133333333333334,
+        "statuses": {
+          "settled": 30
+        },
+        "online_p95_ms": null
+      },
+      "cases": [
+        {
+          "id": "dev-E-01",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "exact",
+            "wrong",
+            "exact"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "number.ambiguous_o0",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 4,
+          "held_cents": 0
+        },
+        {
+          "id": "dev-E-02",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "exact",
+            "wrong",
+            "exact"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "number.ambiguous_o0",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 3,
+          "held_cents": 0
+        },
+        {
+          "id": "dev-B-03",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "missing",
+            "exact",
+            "exact"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "date.invalid_source",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 2,
+          "held_cents": 0
+        },
+        {
+          "id": "dev-D-04",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "date.unlabelled",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "date.invalid_source",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 8,
+          "held_cents": 0
+        },
+        {
+          "id": "dev-E-05",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "missing",
+            "missing",
+            "exact"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "date.invalid_source",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "number.invalid_source",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 3,
+          "held_cents": 0
+        },
+        {
+          "id": "dev-B-06",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 2,
+          "held_cents": 0
+        },
+        {
+          "id": "dev-B-07",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "missing",
+            "exact",
+            "missing"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "date.invalid_source",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location",
+            "paid.invalid_source"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 2,
+          "held_cents": 0
+        },
+        {
+          "id": "dev-E-08",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "missing",
+            "wrong",
+            "exact"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "number.ambiguous_o0",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "date.invalid_source",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 4,
+          "held_cents": 0
+        },
+        {
+          "id": "dev-B-09",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "missing",
+            "exact",
+            "missing"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "date.invalid_source",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location",
+            "paid.invalid_source"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 2,
+          "held_cents": 0
+        },
+        {
+          "id": "dev-D-10",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "date.unlabelled",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "date.invalid_source",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 6,
+          "held_cents": 0
+        },
+        {
+          "id": "dev-D-11",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "date.unlabelled",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "date.invalid_source",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 8,
+          "held_cents": 0
+        },
+        {
+          "id": "dev-A-12",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "exact",
+            "missing",
+            "exact"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "number.invalid_source",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 4,
+          "held_cents": 0
+        },
+        {
+          "id": "dev-A-13",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 3,
+          "held_cents": 0
+        },
+        {
+          "id": "dev-C-14",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "paid.missing_total",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 3,
+          "held_cents": 0
+        },
+        {
+          "id": "dev-A-15",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 3,
+          "held_cents": 0
+        },
+        {
+          "id": "dev-C-16",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 3,
+          "held_cents": 0
+        },
+        {
+          "id": "dev-D-17",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "date.unlabelled",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "date.invalid_source",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 8,
+          "held_cents": 0
+        },
+        {
+          "id": "dev-A-18",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 3,
+          "held_cents": 0
+        },
+        {
+          "id": "dev-C-19",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "paid.missing_total",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 4,
+          "held_cents": 0
+        },
+        {
+          "id": "dev-E-20",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 3,
+          "held_cents": 0
+        },
+        {
+          "id": "dev-C-21",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "paid.missing_total",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 5,
+          "held_cents": 0
+        },
+        {
+          "id": "dev-D-22",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "date.unlabelled",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "date.invalid_source",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 6,
+          "held_cents": 0
+        },
+        {
+          "id": "dev-A-23",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "exact",
+            "exact",
+            "missing"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "received.ambiguous_or_invalid",
+            "date.unlabelled",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "date.invalid_source",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location",
+            "paid.invalid_source"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 4,
+          "held_cents": 0
+        },
+        {
+          "id": "dev-D-24",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "date.unlabelled",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "date.invalid_source",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 7,
+          "held_cents": 0
+        },
+        {
+          "id": "dev-A-25",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 4,
+          "held_cents": 0
+        },
+        {
+          "id": "dev-B-26",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "missing",
+            "exact",
+            "missing"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "date.invalid_source",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location",
+            "paid.invalid_source"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 2,
+          "held_cents": 0
+        },
+        {
+          "id": "dev-D-27",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "date.unlabelled",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "date.invalid_source",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 8,
+          "held_cents": 0
+        },
+        {
+          "id": "dev-B-28",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 2,
+          "held_cents": 0
+        },
+        {
+          "id": "dev-E-29",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "exact",
+            "wrong",
+            "exact"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "number.ambiguous_o0",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 4,
+          "held_cents": 0
+        },
+        {
+          "id": "dev-E-30",
+          "trap": null,
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 4,
+          "held_cents": 0
+        }
+      ]
+    },
+    "trap": {
+      "summary": {
+        "total": 12,
+        "A": {
+          "fields": {
+            "missing": 8,
+            "exact": 19,
+            "empty": 9
+          },
+          "readable": 3,
+          "all_exact": 0,
+          "ticket_accuracy": 0,
+          "errors": {}
+        },
+        "B": {
+          "fields": {
+            "failed": 36
+          },
+          "readable": 3,
+          "all_exact": 0,
+          "ticket_accuracy": 0,
+          "errors": {
+            "no_fixture": 12
+          }
+        },
+        "C": {
+          "released": 0,
+          "release_rate": 0,
+          "reviewed": 12,
+          "review_rate": 1,
+          "wrong_release": 0,
+          "wrong_release_rate": null,
+          "mandatory": 9,
+          "mandatory_reviewed": 9,
+          "false_blocks": 0,
+          "false_block_reasons": {},
+          "reasons": {
+            "extraction_incomplete": 12
+          }
+        },
+        "D": {
+          "released": 0,
+          "release_rate": 0,
+          "reviewed": 12,
+          "review_rate": 1,
+          "wrong_release": 0,
+          "wrong_release_rate": null,
+          "mandatory": 9,
+          "mandatory_reviewed": 9,
+          "false_blocks": 0,
+          "false_block_reasons": {},
+          "reasons": {
+            "extraction_incomplete": 12,
+            "unsupported_or_unreadable": 12,
+            "date.missing_or_invalid": 12,
+            "date.wrong_label": 12,
+            "date.invalid_location": 12,
+            "date.invalid_source": 3,
+            "number.missing_or_invalid": 12,
+            "number.wrong_label": 12,
+            "number.invalid_location": 12,
+            "paid.missing_or_invalid": 12,
+            "paid.wrong_label": 12,
+            "paid.invalid_location": 12,
+            "paid.invalid_source": 10,
+            "number.invalid_source": 4,
+            "received.ambiguous_or_invalid": 5
+          }
+        },
+        "d_additional_blocks": 0,
+        "d_additional_false_blocks": 0,
+        "d_prevented_wrong_releases": 0,
+        "same_wrong_tickets": 0,
+        "mock_calls": 12,
+        "mock_charged_cents": 35,
+        "mock_held_cents": 0,
+        "standalone_mock_cents": {
+          "A": 0,
+          "B": 35,
+          "C": 35,
+          "D": 35
+        },
+        "average_mock_cents_per_b": 2.9166666666666665,
+        "statuses": {
+          "settled": 12
+        },
+        "online_p95_ms": null
+      },
+      "cases": [
+        {
+          "id": "trap-B-01",
+          "trap": "repeated",
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "missing",
+            "exact",
+            "missing"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "date.invalid_source",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location",
+            "paid.invalid_source"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 2,
+          "held_cents": 0
+        },
+        {
+          "id": "trap-A-02",
+          "trap": "obscured",
+          "must_review": true,
+          "readable": false,
+          "A": [
+            "exact",
+            "missing",
+            "empty"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "number.invalid_source",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location",
+            "paid.invalid_source"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 4,
+          "held_cents": 0
+        },
+        {
+          "id": "trap-A-03",
+          "trap": "empty",
+          "must_review": true,
+          "readable": false,
+          "A": [
+            "exact",
+            "exact",
+            "empty"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "received.ambiguous_or_invalid",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location",
+            "paid.invalid_source"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 3,
+          "held_cents": 0
+        },
+        {
+          "id": "trap-A-04",
+          "trap": "obscured",
+          "must_review": true,
+          "readable": false,
+          "A": [
+            "exact",
+            "exact",
+            "empty"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "received.ambiguous_or_invalid",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location",
+            "paid.invalid_source"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 3,
+          "held_cents": 0
+        },
+        {
+          "id": "trap-A-05",
+          "trap": "displaced",
+          "must_review": true,
+          "readable": false,
+          "A": [
+            "exact",
+            "exact",
+            "empty"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location",
+            "paid.invalid_source"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 3,
+          "held_cents": 0
+        },
+        {
+          "id": "trap-A-06",
+          "trap": "displaced",
+          "must_review": true,
+          "readable": false,
+          "A": [
+            "exact",
+            "missing",
+            "empty"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "number.invalid_source",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location",
+            "paid.invalid_source"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 3,
+          "held_cents": 0
+        },
+        {
+          "id": "trap-A-07",
+          "trap": "empty",
+          "must_review": true,
+          "readable": false,
+          "A": [
+            "exact",
+            "exact",
+            "empty"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "received.ambiguous_or_invalid",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location",
+            "paid.invalid_source"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 3,
+          "held_cents": 0
+        },
+        {
+          "id": "trap-A-08",
+          "trap": "empty",
+          "must_review": true,
+          "readable": false,
+          "A": [
+            "exact",
+            "exact",
+            "empty"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "received.ambiguous_or_invalid",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location",
+            "paid.invalid_source"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 3,
+          "held_cents": 0
+        },
+        {
+          "id": "trap-A-09",
+          "trap": "obscured",
+          "must_review": true,
+          "readable": false,
+          "A": [
+            "exact",
+            "missing",
+            "empty"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "received.ambiguous_or_invalid",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "number.invalid_source",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location",
+            "paid.invalid_source"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 3,
+          "held_cents": 0
+        },
+        {
+          "id": "trap-B-10",
+          "trap": "repeated",
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "missing",
+            "exact",
+            "exact"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "date.invalid_source",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 2,
+          "held_cents": 0
+        },
+        {
+          "id": "trap-A-11",
+          "trap": "displaced",
+          "must_review": true,
+          "readable": false,
+          "A": [
+            "exact",
+            "exact",
+            "empty"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location",
+            "paid.invalid_source"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 4,
+          "held_cents": 0
+        },
+        {
+          "id": "trap-B-12",
+          "trap": "repeated",
+          "must_review": false,
+          "readable": true,
+          "A": [
+            "missing",
+            "missing",
+            "exact"
+          ],
+          "B": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "a_error": null,
+          "b_error": "no_fixture",
+          "C": [
+            "extraction_incomplete"
+          ],
+          "D": [
+            "extraction_incomplete",
+            "unsupported_or_unreadable",
+            "date.missing_or_invalid",
+            "date.wrong_label",
+            "date.invalid_location",
+            "date.invalid_source",
+            "number.missing_or_invalid",
+            "number.wrong_label",
+            "number.invalid_location",
+            "number.invalid_source",
+            "paid.missing_or_invalid",
+            "paid.wrong_label",
+            "paid.invalid_location"
+          ],
+          "same_wrong": [],
+          "calls": 1,
+          "status": "settled",
+          "charged_cents": 2,
+          "held_cents": 0
+        }
+      ]
+    }
+  }
+}

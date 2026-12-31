@@ -11,6 +11,25 @@ func setField(x Extraction, key, label, raw string) {
 	x.Fields[key] = e
 }
 
+func TestCandidateIssuesWithoutOCR(t *testing.T) {
+	x := valid()
+	e := x.Fields["paid"]
+	e.Box = [4]int{}
+	x.Fields["paid"] = e
+	if len(CandidateIssues(x)) != 0 || !slices.Contains(Verify(valid(), x, 100, 100).Reasons, "paid.invalid_location") {
+		t.Fatal("location checks belong to D")
+	}
+	setField(x, "date", "交易日期", "2025-02-29")
+	setField(x, "paid", "小计", "138.00")
+	setField(x, "due", "应付", "138.01")
+	delete(x.Fields, "number")
+	for _, reason := range []string{"date.missing_or_invalid", "number.missing_or_invalid", "paid.wrong_label", "paid.due_mismatch"} {
+		if !slices.Contains(CandidateIssues(x), reason) {
+			t.Error(reason)
+		}
+	}
+}
+
 func TestDateAliases(t *testing.T) {
 	for _, tt := range []struct{ label, raw, want string }{
 		{"交易时间", "2024.2.29", "2024-02-29"},

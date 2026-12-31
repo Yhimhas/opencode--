@@ -40,7 +40,9 @@ node scripts/render-ocr.mjs
 
 原适配器保留在 `services/ocr/fixture.ts`，仅用于固定响应回归。`fixtures.csv` 记录最初两张 VLM 测试票的任务状态。五张合成图不计入正式样本量。
 
-| 组别 | 后续评测输入 |
+[第二周 A–D 离线实验](week2/mock.md)使用固定响应复核分组、预算和送审路径。
+
+| 组别 | 评测输入 |
 | --- | --- |
 | A | OCR 原始文本与坐标，固定映射 |
 | B | 独立 VLM 响应 |

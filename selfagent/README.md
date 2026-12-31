@@ -53,6 +53,17 @@ node scripts/eval-ocr.mjs
 
 以上命令默认复测 [5 张合成样本](eval/README.md)，结果见 [合成定位报告](eval/ocr-report.html)。
 
+## 第二周 A–D 离线对照
+
+[逐票差异、误拦原因与模拟费用](eval/week2/mock.md)覆盖 5 张合成票和 42 张脱敏票的缺响应路径。合成票的 C、D 分别放行 3 张和 1 张。D 拦住了 O/0 错号，也将实付框错行的正确原值送审。无真实 VLM 调用，盲测继续封存。
+
+```powershell
+node scripts/week2/mock.mjs --verify
+node scripts/week2/mock.mjs --check
+```
+
+第一条命令重新执行合成 mock 并与缓存回放对比，第二条只回放。实验增加的固定响应仅用于对照命令。
+
 ## 第二周字段映射与规则
 
 [A 组实测和逐票结果](eval/week2/README.md) 使用新版 `receipt-v3` 映射和 `fixed-d-v2` 规则。开发集 74 / 90 个字段原值和位置均正确，19 / 30 张三项全对。4 处 P0S 票号混淆全部标记复核。9 张实付不可读的陷阱票均未填入实付。真实 VLM 暂缓，B、C、D 组没有实测结果。
@@ -170,7 +181,7 @@ Invoke-RestMethod -Method Post -Uri "$url/review" -Headers $headers -ContentType
 ```powershell
 go test ./...
 go vet ./...
-node --test services/ocr/fields.test.ts scripts/eval-ocr.test.mjs scripts/week1/baseline.test.mjs
+node --test services/ocr/fields.test.ts scripts/eval-ocr.test.mjs scripts/week1/baseline.test.mjs scripts/week2/mock-score.test.mjs
 ```
 
 默认跳过 PostgreSQL 测试。指定 `TEST_DATABASE_URL` 后，运行 `go test -p 1 -count=3 ./internal/store ./internal/workflow -run TestPostgres -v`。两个包共享任务队列，请串行运行。使用独立空测试库，测试会建表、领取任务并保留测试数据。

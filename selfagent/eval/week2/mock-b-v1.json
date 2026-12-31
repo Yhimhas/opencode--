@@ -1,0 +1,325 @@
+{
+  "source": "fbbf1ca3f6eaca9a310489d8b7f18eea1622f239493d22031002ed1f34228180",
+  "config": {
+    "fixtures_sha256": "654a59df64bc7c6b65191e87a14893edf6811eae19eeee5031b2f5a32a8af2c5",
+    "mode": "mock",
+    "plan": {
+      "model": "mock-receipt",
+      "budget_cents": 100,
+      "max_calls": 1,
+      "max_output_tokens": 512,
+      "max_age_seconds": 20
+    },
+    "prompt_sha256": "06dba1777249439a89a70f408c287b12e06f0ac5c67372f57aad989f37b27138",
+    "rules": "fixed-d-v2",
+    "tariff": "mock-cny-v1",
+    "temperature": 0,
+    "timeout_ms": 3000
+  },
+  "snapshots": [
+    {
+      "width": 560,
+      "height": 360,
+      "b": {
+        "version": "mock-chat-v1/glm/mock-receipt",
+        "scope": "single_cny_sale",
+        "fields": {
+          "date": {
+            "raw": "2026-12-20",
+            "label": "交易日期",
+            "page": 1,
+            "box": [
+              300,
+              80,
+              150,
+              36
+            ],
+            "confidence": null
+          },
+          "number": {
+            "raw": "000123",
+            "label": "小票号",
+            "page": 1,
+            "box": [
+              300,
+              128,
+              100,
+              36
+            ],
+            "confidence": null
+          },
+          "paid": {
+            "raw": "138.00",
+            "label": "实付",
+            "page": 1,
+            "box": [
+              300,
+              272,
+              100,
+              36
+            ],
+            "confidence": null
+          }
+        }
+      },
+      "calls": 1,
+      "status": "settled",
+      "reserved_cents": 6,
+      "charged_cents": 4,
+      "held_cents": 0,
+      "usage": {
+        "prompt_tokens": 126,
+        "image_units": 1,
+        "completion_tokens": 68
+      }
+    },
+    {
+      "width": 560,
+      "height": 360,
+      "b": {
+        "version": "mock-chat-v1/glm/mock-receipt",
+        "scope": "single_cny_sale",
+        "fields": {
+          "date": {
+            "raw": "2026-12-20",
+            "label": "交易日期",
+            "page": 1,
+            "box": [
+              300,
+              80,
+              150,
+              36
+            ],
+            "confidence": null
+          },
+          "number": {
+            "raw": "000124",
+            "label": "小票号",
+            "page": 1,
+            "box": [
+              300,
+              128,
+              100,
+              36
+            ],
+            "confidence": null
+          },
+          "paid": {
+            "raw": "188.00",
+            "label": "小计",
+            "page": 1,
+            "box": [
+              300,
+              176,
+              100,
+              36
+            ],
+            "confidence": null
+          }
+        }
+      },
+      "calls": 1,
+      "status": "settled",
+      "reserved_cents": 6,
+      "charged_cents": 4,
+      "held_cents": 0,
+      "usage": {
+        "prompt_tokens": 126,
+        "image_units": 1,
+        "completion_tokens": 68
+      }
+    },
+    {
+      "width": 768,
+      "height": 492,
+      "b": {
+        "version": "mock-chat-v1/glm/mock-receipt",
+        "scope": "single_cny_sale",
+        "fields": {
+          "date": {
+            "raw": "2026-04-18",
+            "label": "交易日期",
+            "page": 1,
+            "box": [
+              445,
+              182,
+              188,
+              26
+            ],
+            "confidence": null
+          },
+          "number": {
+            "raw": "00O87152",
+            "label": "小票号",
+            "page": 1,
+            "box": [
+              445,
+              108,
+              158,
+              26
+            ],
+            "confidence": null
+          },
+          "paid": {
+            "raw": "237.80",
+            "label": "实付",
+            "page": 1,
+            "box": [
+              445,
+              404,
+              105,
+              26
+            ],
+            "confidence": null
+          }
+        }
+      },
+      "calls": 1,
+      "status": "settled",
+      "reserved_cents": 6,
+      "charged_cents": 4,
+      "held_cents": 0,
+      "usage": {
+        "prompt_tokens": 126,
+        "image_units": 1,
+        "completion_tokens": 69
+      }
+    },
+    {
+      "width": 396,
+      "height": 300,
+      "b": {
+        "version": "mock-chat-v1/glm/mock-receipt",
+        "scope": "single_cny_sale",
+        "fields": {
+          "date": {
+            "raw": "2026-07-09",
+            "label": "交易日期",
+            "page": 1,
+            "box": [
+              160,
+              68,
+              140,
+              20
+            ],
+            "confidence": null
+          },
+          "number": {
+            "raw": "0015067",
+            "label": "小票号",
+            "page": 1,
+            "box": [
+              132,
+              114,
+              104,
+              20
+            ],
+            "confidence": null
+          },
+          "paid": {
+            "raw": "76.00",
+            "label": "实付",
+            "page": 1,
+            "box": [
+              106,
+              160,
+              65,
+              20
+            ],
+            "confidence": null
+          }
+        }
+      },
+      "calls": 1,
+      "status": "settled",
+      "reserved_cents": 6,
+      "charged_cents": 4,
+      "held_cents": 0,
+      "usage": {
+        "prompt_tokens": 126,
+        "image_units": 1,
+        "completion_tokens": 68
+      }
+    },
+    {
+      "width": 628,
+      "height": 432,
+      "b": {
+        "version": "mock-chat-v1/glm/mock-receipt",
+        "scope": "single_cny_sale",
+        "fields": {
+          "date": {
+            "raw": "2026-10-25",
+            "label": "交易日期",
+            "page": 1,
+            "box": [
+              350,
+              97,
+              162,
+              23
+            ],
+            "confidence": null
+          },
+          "discount": {
+            "raw": "16.00",
+            "label": "优惠",
+            "page": 1,
+            "box": [
+              350,
+              289,
+              95,
+              23
+            ],
+            "confidence": null
+          },
+          "number": {
+            "raw": "000932",
+            "label": "小票号",
+            "page": 1,
+            "box": [
+              349,
+              161,
+              102,
+              23
+            ],
+            "confidence": null
+          },
+          "paid": {
+            "raw": "139.90",
+            "label": "实付",
+            "page": 1,
+            "box": [
+              350,
+              225,
+              110,
+              23
+            ],
+            "confidence": null
+          },
+          "subtotal": {
+            "raw": "139.90",
+            "label": "小计",
+            "page": 1,
+            "box": [
+              350,
+              225,
+              110,
+              23
+            ],
+            "confidence": null
+          }
+        }
+      },
+      "calls": 1,
+      "status": "settled",
+      "reserved_cents": 6,
+      "charged_cents": 4,
+      "held_cents": 0,
+      "usage": {
+        "prompt_tokens": 126,
+        "image_units": 1,
+        "completion_tokens": 106
+      }
+    }
+  ]
+}

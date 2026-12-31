@@ -41,11 +41,31 @@ func NewVLM(c provider.Config) (Reader, error) {
 	case provider.Fixture:
 		return FixtureVLM{}, nil
 	case provider.Mock:
-		return chatReader{config: c, transport: provider.MockTransport{Respond: fixtureReply, Delay: c.MockDelay}}, nil
+		return NewMockReader(c, nil)
 	default:
 		return nil, errors.New("unsupported VLM mode")
 	}
 }
+
+// NewMockReader accepts extra fixed JSON replies keyed only by image digest.
+// The API never registers experiment fixtures. The mock has no HTTP transport.
+func NewMockReader(c provider.Config, replies map[string]string) (Metered, error) {
+	if c.Mode != provider.Mock {
+		return nil, errors.New("mock mode required")
+	}
+	respond := fixtureReply
+	if len(replies) != 0 {
+		respond = func(ctx context.Context, image []byte) (string, error) {
+			if text, ok := replies[Digest(image)]; ok {
+				return text, nil
+			}
+			return fixtureReply(ctx, image)
+		}
+	}
+	return chatReader{config: c, transport: provider.MockTransport{Respond: respond, Delay: c.MockDelay}}, nil
+}
+
+func PromptDigest() string { return Digest([]byte(receiptPrompt)) }
 
 // The wire format excludes decisions, OCR references, workflow state and version.
 type field struct {

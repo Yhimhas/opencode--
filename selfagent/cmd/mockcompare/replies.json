@@ -1,0 +1,28 @@
+{
+  "7f74056d99f18ea83dcaf51a502cc18e48cc6e73b81a1df389d2f90a152392bc": {
+    "scope": "single_cny_sale",
+    "fields": {
+      "date": {"raw":"2026-04-18","label":"交易日期","page":1,"box":[445,182,188,26]},
+      "number": {"raw":"00O87152","label":"小票号","page":1,"box":[445,108,158,26]},
+      "paid": {"raw":"237.80","label":"实付","page":1,"box":[445,404,105,26]}
+    }
+  },
+  "5bff29fa2eba022042b21204b6bef4c59ca193e6c79dc48139ef7a578810f5f9": {
+    "scope": "single_cny_sale",
+    "fields": {
+      "date": {"raw":"2026-07-09","label":"交易日期","page":1,"box":[160,68,140,20]},
+      "number": {"raw":"0015067","label":"小票号","page":1,"box":[132,114,104,20]},
+      "paid": {"raw":"76.00","label":"实付","page":1,"box":[106,160,65,20]}
+    }
+  },
+  "8d164acfca1237b51668511c487d730755ac2cb36fa720d621639ff62095e325": {
+    "scope": "single_cny_sale",
+    "fields": {
+      "date": {"raw":"2026-10-25","label":"交易日期","page":1,"box":[350,97,162,23]},
+      "number": {"raw":"000932","label":"小票号","page":1,"box":[349,161,102,23]},
+      "paid": {"raw":"139.90","label":"实付","page":1,"box":[350,225,110,23]},
+      "subtotal": {"raw":"139.90","label":"小计","page":1,"box":[350,225,110,23]},
+      "discount": {"raw":"16.00","label":"优惠","page":1,"box":[350,289,95,23]}
+    }
+  }
+}
