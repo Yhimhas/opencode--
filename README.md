@@ -1,6 +1,6 @@
-# OpenCode 工作区（恢复版）
+# OpenCode 工作区
 
-## 开发声明（建议使用）
+## 开发声明
 
 ```text
 本项目并非由 OpenCode 团队开发，且与 OpenCode 官方不存在隶属关系。
