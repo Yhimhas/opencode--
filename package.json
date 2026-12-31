@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "selfagent:test": "cd selfagent && go test ./... && go vet ./... && node --test services/ocr/fields.test.ts scripts/eval-ocr.test.mjs scripts/week1/baseline.test.mjs scripts/week2/mock-score.test.mjs",
+    "selfagent:test": "cd selfagent && go test ./... && go vet ./... && node --test services/ocr/fields.test.ts scripts/eval-ocr.test.mjs scripts/week1/baseline.test.mjs scripts/week2/mock-score.test.mjs scripts/week2/mock-faults.test.mjs",
+    "selfagent:faults": "cd selfagent && node --test scripts/week2/mock-faults.test.mjs",
     "selfagent:mock": "cd selfagent && node scripts/week2/mock.mjs --verify",
     "harness:validate": "node opencode-harness-kit/scripts/validate-all.mjs",
     "harness:vision": "node opencode-harness-kit/scripts/check-glm-provider.mjs --vision",

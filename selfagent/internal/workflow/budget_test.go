@@ -114,6 +114,47 @@ func TestMockLimitsAndUsage(t *testing.T) {
 	}
 }
 
+func TestDelayedMockTimeoutIsNotRetried(t *testing.T) {
+	ctx := t.Context()
+	db := store.NewMemory()
+	in, m := setupMock(t, db, map[string]string{
+		"VLM_TIMEOUT": "50ms", "MOCK_RESPONSE_DELAY": "500ms", "MOCK_BUDGET_CENTS": "6",
+	})
+	worker, err := New(ctx, db, nil, m)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := worker.Step(ctx); err != nil {
+		t.Fatal(err)
+	}
+	j, err := db.Get(ctx, in.Job.ID)
+	if err != nil || j.Status != receipt.Waiting || j.State.Result != nil ||
+		j.State.VLM == nil || j.State.VLM.Error != "vlm_timeout" ||
+		j.State.Assessment == nil || j.State.Assessment.Candidate != nil {
+		t.Fatalf("unexpected timeout state: %v, %s", err, j.Status)
+	}
+	l := j.State.Billing
+	if l == nil || l.Status != billing.Unknown || l.CallID == "" || l.Calls != 1 ||
+		l.Held != 6 || l.Charged != 0 || l.Available != 0 || l.Usage != nil {
+		t.Fatal("timeout must hold the entire reservation")
+	}
+	if err := j.Apply(receipt.Review{Version: j.Version, Action: "confirm", Reason: "test"}); !errors.Is(err, receipt.ErrReview) {
+		t.Fatal("cannot confirm a missing candidate")
+	}
+	// Same idempotency key after deadline, then a fresh worker on the same store.
+	again, err := db.Create(ctx, in)
+	if err != nil || again.Version != j.Version || again.State.Billing.CallID != l.CallID {
+		t.Fatal("duplicate submission changed the call")
+	}
+	restarted, err := New(ctx, db, nil, m)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !errors.Is(restarted.Step(ctx), store.ErrNotFound) || m.attempts.Load() != 1 {
+		t.Fatal("timed out exchange was dispatched again")
+	}
+}
+
 // Exercise the same competition after a single claim, bypassing the scheduler's
 // own exclusion. Only the winner of the reservation CAS can call the mock.
 func raceHold(t *testing.T, db store.Store) (string, *countedMock) {

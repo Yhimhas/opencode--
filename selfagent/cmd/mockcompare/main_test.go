@@ -73,3 +73,20 @@ func TestReplayNeverFallsBackToCapture(t *testing.T) {
 		}
 	}
 }
+
+func TestFaultsOnlyAcceptNamedSyntheticCases(t *testing.T) {
+	img, err := os.ReadFile("../../testdata/normal.png")
+	if err != nil {
+		t.Fatal(err)
+	}
+	cfg := provider.Config{Mode: provider.Mock}
+	for _, input := range []ticket{
+		{ID: "invalid-json", Image: []byte("unregistered image")},
+		{ID: "invalid-json", Image: img, Snapshot: &snapshot{}},
+		{ID: "unregistered", Image: img},
+	} {
+		if _, err := faultCases(t.Context(), cfg, []ticket{input}); err == nil {
+			t.Fatal("unexpected fault input accepted")
+		}
+	}
+}

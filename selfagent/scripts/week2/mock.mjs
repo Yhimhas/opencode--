@@ -51,9 +51,10 @@ async function inputs(privateSet) {
   return batch;
 }
 
-function run(batch, cache) {
+export function run(batch, cache, { faults = false } = {}) {
   const args = ["run", "./cmd/mockcompare"];
   if (cache) args.push("-replay");
+  if (faults) args.push("-faults");
   const input = batch.map(({ sample, a, image }, i) => ({
     id: sample.id,
     a,

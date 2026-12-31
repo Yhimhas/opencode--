@@ -100,12 +100,14 @@ func capture(ctx context.Context, db store.Store, worker *workflow.Worker, plan 
 	if j.State.VLM == nil || j.State.Assessment == nil || l == nil {
 		return nil, errors.New("incomplete job")
 	}
-	if (j.Status == receipt.Completed && j.State.Result != nil) != (len(j.State.Assessment.Reasons) == 0) {
+	released := len(j.State.Assessment.Reasons) == 0
+	if (j.Status == receipt.Completed) != released || (j.State.Result != nil) != released ||
+		(!released && j.Status != receipt.Waiting) {
 		return nil, errors.New("decision and stored result disagree")
 	}
 	s := &snapshot{Width: size.Width, Height: size.Height, B: *j.State.VLM, Calls: l.Calls,
 		Status: l.Status, Reserved: l.ReservedCents, Charged: l.Charged, Held: l.Held, Usage: l.Usage}
-	return &result{ID: t.ID, Snapshot: s, D: j.State.Assessment.Reasons}, nil
+	return &result{ID: t.ID, Snapshot: s, C: receipt.CandidateIssues(s.B), D: j.State.Assessment.Reasons}, nil
 }
 
 func compare(ctx context.Context, cfg provider.Config, batch []ticket, replay bool) ([]result, error) {
@@ -132,7 +134,7 @@ func compare(ctx context.Context, cfg provider.Config, batch []ticket, replay bo
 		if replay {
 			s := t.Snapshot
 			d := receipt.Verify(t.A, s.B, s.Width, s.Height)
-			row = &result{ID: t.ID, Snapshot: s, D: d.Reasons}
+			row = &result{ID: t.ID, Snapshot: s, C: receipt.CandidateIssues(s.B), D: d.Reasons}
 		} else {
 			var err error
 			row, err = capture(ctx, db, worker, cfg.Plan, t)
@@ -140,7 +142,6 @@ func compare(ctx context.Context, cfg provider.Config, batch []ticket, replay bo
 				return nil, err
 			}
 		}
-		row.C = receipt.CandidateIssues(row.Snapshot.B)
 		if len(row.D) == 0 && len(row.C) > 0 {
 			return nil, errors.New("D bypassed C")
 		}
@@ -151,11 +152,12 @@ func compare(ctx context.Context, cfg provider.Config, batch []ticket, replay bo
 
 func main() {
 	replay := flag.Bool("replay", false, "use cached B only")
+	faults := flag.Bool("faults", false, "inject fixed failures on the synthetic normal.png only")
 	flag.Parse()
 	var batch []ticket
 	dec := json.NewDecoder(os.Stdin)
 	dec.DisallowUnknownFields()
-	if dec.Decode(&batch) != nil || len(batch) == 0 || flag.NArg() != 0 {
+	if dec.Decode(&batch) != nil || len(batch) == 0 || flag.NArg() != 0 || (*faults && *replay) {
 		log.Fatal("invalid comparison batch")
 	}
 	// Deliberately ignore vendor credentials and deployment overrides.
@@ -168,12 +170,19 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	rows, err := compare(context.Background(), cfg, batch, *replay)
+	var rows []result
+	var meta map[string]any
+	if *faults {
+		rows, err = faultCases(context.Background(), cfg, batch)
+		meta = map[string]any{"mode": cfg.Mode, "faults": true}
+	} else {
+		rows, err = compare(context.Background(), cfg, batch, *replay)
+		meta = map[string]any{"mode": cfg.Mode, "plan": cfg.Plan, "tariff": billing.Tariff, "timeout_ms": cfg.Timeout.Milliseconds(),
+			"rules": receipt.RulesVersion, "prompt_sha256": extract.PromptDigest(), "fixtures_sha256": extract.Digest(replies), "temperature": 0}
+	}
 	if err != nil {
 		log.Fatal(err)
 	}
-	meta := map[string]any{"mode": cfg.Mode, "plan": cfg.Plan, "tariff": billing.Tariff, "timeout_ms": cfg.Timeout.Milliseconds(),
-		"rules": receipt.RulesVersion, "prompt_sha256": extract.PromptDigest(), "fixtures_sha256": extract.Digest(replies), "temperature": 0}
 	if err = json.NewEncoder(os.Stdout).Encode(map[string]any{"config": meta, "rows": rows}); err != nil {
 		log.Fatal(err)
 	}

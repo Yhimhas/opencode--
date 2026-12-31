@@ -64,6 +64,8 @@ node scripts/week2/mock.mjs --check
 
 第一条命令重新执行合成 mock 并与缓存回放对比，第二条只回放。实验增加的固定响应仅用于对照命令。
 
+在仓库根目录执行 `npm run selfagent:faults`，或在当前项目目录执行 `node --test scripts/week2/mock-faults.test.mjs`，可复测 [11 个异常场景](eval/week2/mock.md#异常回归)。两路票号和原文同时出错且格式合法时，D 仍可能错放。
+
 ## 第二周字段映射与规则
 
 [A 组实测和逐票结果](eval/week2/README.md) 使用新版 `receipt-v3` 映射和 `fixed-d-v2` 规则。开发集 74 / 90 个字段原值和位置均正确，19 / 30 张三项全对。4 处 P0S 票号混淆全部标记复核。9 张实付不可读的陷阱票均未填入实付。真实 VLM 暂缓，B、C、D 组没有实测结果。
@@ -181,7 +183,7 @@ Invoke-RestMethod -Method Post -Uri "$url/review" -Headers $headers -ContentType
 ```powershell
 go test ./...
 go vet ./...
-node --test services/ocr/fields.test.ts scripts/eval-ocr.test.mjs scripts/week1/baseline.test.mjs scripts/week2/mock-score.test.mjs
+node --test services/ocr/fields.test.ts scripts/eval-ocr.test.mjs scripts/week1/baseline.test.mjs scripts/week2/mock-score.test.mjs scripts/week2/mock-faults.test.mjs
 ```
 
 默认跳过 PostgreSQL 测试。指定 `TEST_DATABASE_URL` 后，运行 `go test -p 1 -count=3 ./internal/store ./internal/workflow -run TestPostgres -v`。两个包共享任务队列，请串行运行。使用独立空测试库，测试会建表、领取任务并保留测试数据。
