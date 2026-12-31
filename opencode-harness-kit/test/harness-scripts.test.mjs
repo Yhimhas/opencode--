@@ -67,6 +67,16 @@ test("check-glm-provider: npm mismatch fails", (t) => {
   assert.match(result.stderr, /\[E_GLM_NPM\]/)
 })
 
+test("vision preflight accepts the mock declaration embedded by SELFAGENT", () => {
+  const result = runScript(
+    join(harnessScripts, "check-glm-provider.mjs"),
+    { HARNESS_CONFIG_PATH: join(workspace, "selfagent", "internal", "provider", "mock.jsonc") },
+    ["--vision"]
+  )
+  assert.equal(result.status, 0, result.stderr)
+  assert.match(result.stdout, /offline only/)
+})
+
 test("vision preflight checks only the selected model and never prints config values", (t) => {
   const path = join(tempDir(t, "harness-vision-"), "opencode.jsonc")
   const check = (cfg) => {

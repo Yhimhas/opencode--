@@ -12,9 +12,14 @@ This project is not built by the OpenCode team and is not affiliated with OpenCo
 
 This repository contains the harness and OCR code. Git ignores `opencode-src-fresh`. Provide the OpenCode source tree separately for integration. Offline configuration checks run directly from this repository.
 
+## SELFAGENT receipt verification
+
+[SELFAGENT](selfagent/README.md) contains the Go receipt workflow, OCR service, mock billing ledger and evaluation scripts. With Go 1.25+ and Node.js 24.2+, run `npm run selfagent:test` from the repository root. The default tests require no model credentials or private receipts. Run service and evaluation commands from `selfagent/`.
+
 ## Directory Layout
 
-- `opencode-src-fresh`: main source repository (primary development area)
+- `selfagent/`: receipt project with its own Go module and Docker Compose configuration
+- `opencode-src-fresh`: target OpenCode source tree for the integration script
 - `opencode-harness-kit`: harness bundle (rules, skills, MCP policies, guardrails)
 - `scripts/integrate-into-opencode.mjs`: integrates harness assets into a target source tree
 

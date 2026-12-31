@@ -1,0 +1,431 @@
+{
+  "group": "A",
+  "iou_threshold": 0.5,
+  "cer_policy": "NFKC，去除空白后逐 Unicode 码点计数",
+  "wer_policy": "NFKC，连续 ASCII 字母与数字为一词，汉字与标点逐字计数，忽略空白",
+  "field_policy": "原值严格相等，定位按 IoU 达标，联合命中要求两者均满足。标注为空的字段另计。",
+  "summary": {
+    "total": 5,
+    "failed": 0,
+    "cer": {
+      "edits": 0,
+      "total": 282,
+      "rate": 0
+    },
+    "wer": {
+      "edits": 0,
+      "total": 194,
+      "rate": 0
+    },
+    "fields": {
+      "total": 14,
+      "exact": 14,
+      "exact_rate": 1,
+      "detection_located": 12,
+      "detection_mean_iou": 0.5548082818086548,
+      "mean_iou": 0.864074643081168,
+      "located": 14,
+      "located_rate": 1,
+      "joint": 14,
+      "joint_rate": 1,
+      "expected_empty": 1,
+      "correctly_empty": 1
+    },
+    "by_field": {
+      "date": {
+        "total": 5,
+        "exact": 5,
+        "exact_rate": 1,
+        "detection_located": 5,
+        "detection_mean_iou": 0.5700868882854383,
+        "mean_iou": 0.8630578685651973,
+        "located": 5,
+        "located_rate": 1,
+        "joint": 5,
+        "joint_rate": 1,
+        "expected_empty": 0,
+        "correctly_empty": 0
+      },
+      "number": {
+        "total": 5,
+        "exact": 5,
+        "exact_rate": 1,
+        "detection_located": 4,
+        "detection_mean_iou": 0.5454801565476137,
+        "mean_iou": 0.8698216051551881,
+        "located": 5,
+        "located_rate": 1,
+        "joint": 5,
+        "joint_rate": 1,
+        "expected_empty": 0,
+        "correctly_empty": 0
+      },
+      "paid": {
+        "total": 4,
+        "exact": 4,
+        "exact_rate": 1,
+        "detection_located": 3,
+        "detection_mean_iou": 0.5473701802889769,
+        "mean_iou": 0.8581619086336068,
+        "located": 4,
+        "located_rate": 1,
+        "joint": 4,
+        "joint_rate": 1,
+        "expected_empty": 1,
+        "correctly_empty": 1
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "normal",
+      "version": "rapidocr-3.10.1/ppocr-v6-small/ort-1.32.0/receipt-v2",
+      "no_text": false,
+      "line_count": 12,
+      "cer": {
+        "edits": 0,
+        "total": 60
+      },
+      "wer": {
+        "edits": 0,
+        "total": 42
+      },
+      "fields": {
+        "date": {
+          "exact": true,
+          "iou": 0.8863636363636364,
+          "located": true,
+          "joint": true,
+          "box": [
+            304,
+            86,
+            132,
+            20
+          ],
+          "detection_iou": 0.5889755852001006,
+          "detection_box": [
+            301,
+            81,
+            137,
+            29
+          ]
+        },
+        "number": {
+          "exact": true,
+          "iou": 0.8891566265060241,
+          "located": true,
+          "joint": true,
+          "box": [
+            304,
+            134,
+            83,
+            20
+          ],
+          "detection_iou": 0.5232187167671039,
+          "detection_box": [
+            300,
+            128,
+            91,
+            31
+          ]
+        },
+        "paid": {
+          "exact": true,
+          "iou": 0.8878378378378379,
+          "located": true,
+          "joint": true,
+          "box": [
+            306,
+            278,
+            74,
+            20
+          ],
+          "detection_iou": 0.5407407407407407,
+          "detection_box": [
+            302,
+            273,
+            81,
+            30
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "version": "rapidocr-3.10.1/ppocr-v6-small/ort-1.32.0/receipt-v2",
+      "no_text": false,
+      "line_count": 12,
+      "cer": {
+        "edits": 0,
+        "total": 60
+      },
+      "wer": {
+        "edits": 0,
+        "total": 42
+      },
+      "fields": {
+        "date": {
+          "exact": true,
+          "iou": 0.8863636363636364,
+          "located": true,
+          "joint": true,
+          "box": [
+            304,
+            86,
+            132,
+            20
+          ],
+          "detection_iou": 0.5889755852001006,
+          "detection_box": [
+            301,
+            81,
+            137,
+            29
+          ]
+        },
+        "number": {
+          "exact": true,
+          "iou": 0.8788235294117647,
+          "located": true,
+          "joint": true,
+          "box": [
+            304,
+            134,
+            85,
+            20
+          ],
+          "detection_iou": 0.5472527472527473,
+          "detection_box": [
+            301,
+            129,
+            91,
+            30
+          ]
+        },
+        "paid": {
+          "exact": true,
+          "iou": 0.8878378378378379,
+          "located": true,
+          "joint": true,
+          "box": [
+            306,
+            278,
+            74,
+            20
+          ],
+          "detection_iou": 0.5407407407407407,
+          "detection_box": [
+            302,
+            273,
+            81,
+            30
+          ]
+        }
+      }
+    },
+    {
+      "id": "reordered",
+      "version": "rapidocr-3.10.1/ppocr-v6-small/ort-1.32.0/receipt-v2",
+      "no_text": false,
+      "line_count": 12,
+      "cer": {
+        "edits": 0,
+        "total": 56
+      },
+      "wer": {
+        "edits": 0,
+        "total": 36
+      },
+      "fields": {
+        "date": {
+          "exact": true,
+          "iou": 0.918693009118541,
+          "located": true,
+          "joint": true,
+          "box": [
+            445,
+            181,
+            188,
+            28
+          ],
+          "detection_iou": 0.5738016136687233,
+          "detection_box": [
+            441,
+            176,
+            196,
+            43
+          ]
+        },
+        "number": {
+          "exact": true,
+          "iou": 0.9168173598553345,
+          "located": true,
+          "joint": true,
+          "box": [
+            445,
+            107,
+            158,
+            28
+          ],
+          "detection_iou": 0.5365079365079365,
+          "detection_box": [
+            440,
+            100,
+            168,
+            45
+          ]
+        },
+        "paid": {
+          "exact": true,
+          "iou": 0.9110512129380054,
+          "located": true,
+          "joint": true,
+          "box": [
+            445,
+            403,
+            106,
+            28
+          ],
+          "detection_iou": 0.491725768321513,
+          "detection_box": [
+            439,
+            396,
+            117,
+            47
+          ]
+        }
+      }
+    },
+    {
+      "id": "inline",
+      "version": "rapidocr-3.10.1/ppocr-v6-small/ort-1.32.0/receipt-v2",
+      "no_text": false,
+      "line_count": 6,
+      "cer": {
+        "edits": 0,
+        "total": 58
+      },
+      "wer": {
+        "edits": 0,
+        "total": 41
+      },
+      "fields": {
+        "date": {
+          "exact": true,
+          "iou": 0.7150205761316872,
+          "located": true,
+          "joint": true,
+          "box": [
+            156,
+            66,
+            144,
+            27
+          ],
+          "detection_iou": 0.5600322320709106,
+          "detection_box": [
+            156,
+            62,
+            146,
+            34
+          ]
+        },
+        "number": {
+          "exact": true,
+          "iou": 0.7618343195266272,
+          "located": true,
+          "joint": true,
+          "box": [
+            133,
+            112,
+            104,
+            26
+          ],
+          "detection_iou": 0.6328725038402457,
+          "detection_box": [
+            133,
+            110,
+            105,
+            31
+          ]
+        },
+        "paid": {
+          "exact": true,
+          "iou": 0.745920745920746,
+          "located": true,
+          "joint": true,
+          "box": [
+            106,
+            250,
+            66,
+            26
+          ],
+          "detection_iou": 0.6162734713529129,
+          "detection_box": [
+            106,
+            248,
+            67,
+            31
+          ]
+        }
+      }
+    },
+    {
+      "id": "missing-paid",
+      "version": "rapidocr-3.10.1/ppocr-v6-small/ort-1.32.0/receipt-v2",
+      "no_text": false,
+      "line_count": 11,
+      "cer": {
+        "edits": 0,
+        "total": 48
+      },
+      "wer": {
+        "edits": 0,
+        "total": 33
+      },
+      "fields": {
+        "date": {
+          "exact": true,
+          "iou": 0.9088484848484848,
+          "located": true,
+          "joint": true,
+          "box": [
+            349,
+            96,
+            165,
+            25
+          ],
+          "detection_iou": 0.5386494252873564,
+          "detection_box": [
+            344,
+            90,
+            174,
+            40
+          ]
+        },
+        "number": {
+          "exact": true,
+          "iou": 0.9024761904761904,
+          "located": true,
+          "joint": true,
+          "box": [
+            348,
+            160,
+            105,
+            25
+          ],
+          "detection_iou": 0.48754887837003497,
+          "detection_box": [
+            344,
+            153,
+            113,
+            43
+          ]
+        },
+        "paid": {
+          "absent": true,
+          "correctly_empty": true
+        }
+      }
+    }
+  ]
+}

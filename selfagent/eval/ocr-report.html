@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小票 OCR 字段定位验证</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:42px 5vw;max-width:1260px;background:#f6f8fb;color:#142033;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p{margin:6px 0 14px}h1{font-size:clamp(25px,4vw,38px)}h2{font-size:24px}
+small{font:600 13px monospace;letter-spacing:.06em;color:#415679}p{color:#4a5d72;font-size:14px}
+header{padding-bottom:16px}nav{position:sticky;top:0;z-index:2;background:#f6f8fbf7;border-block:1px solid #cdd6e3;padding:13px 0;display:flex;gap:10px 28px;flex-wrap:wrap}
+label{cursor:pointer;font-size:14px;font-weight:600}input{accent-color:currentColor;vertical-align:middle;margin:0 7px 3px 0}
+section{display:grid;grid-template-columns:1.25fr 1fr;gap:4%;align-items:center;padding:32px 0;border-bottom:1px solid #cdd6e3}
+figure{margin:0;position:relative;background:white;outline:1px solid #e3e8ed}img,svg{display:block;width:100%}
+svg{position:absolute;inset:0;height:100%;fill:none}rect{stroke:currentColor;stroke-width:1.8;vector-effect:non-scaling-stroke}
+.truth{color:#5f3dc4;stroke-dasharray:4 3}.detect{color:#bd5700}.final,.good{color:#006d54}.good,.miss{font-weight:700}.miss{color:#ae2a36}
+body:has(#truth:not(:checked)) rect.truth,body:has(#detect:not(:checked)) rect.detect,body:has(#final:not(:checked)) rect.final{display:none}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}th,td{border-bottom:1px solid #dce2eb;padding:10px 0}th:first-child,td:first-child{text-align:left}th{font-weight:500;color:#4a5d72}
+@media(max-width:900px){section{grid-template-columns:1fr;gap:22px}nav{gap:14px}label{font-size:13px}}
+</style></head><body>
+<header><small>SELFAGENT　 /　 RAPIDOCR　 /　 A 组</small>
+<h1>小票 OCR 字段定位验证</h1>
+<strong>5 张合成样本，14 / 14 个有值字段识别正确，14 个同时满足定位要求。</strong>
+<p>在 IoU ≥ 0.5 时，定位命中由 12 个提高至 14 个，平均 IoU 从 0.555 提高至 0.864。结果仅用于开发回归，未覆盖真实拍摄条件。</p>
+</header>
+<nav aria-label="定位图层"><label class="final"><input id="final" type="checkbox" checked>最终字段框</label>
+<label class="detect"><input id="detect" type="checkbox" checked>初始检测框</label>
+<label class="truth"><input id="truth" type="checkbox">人工标注框</label></nav>
+<main><section>
+    <figure><img src="../testdata/normal.png" alt="双栏小票"><svg aria-hidden="true"><rect class="detect" x="301" y="81" width="137" height="29" /><rect class="final" x="304" y="86" width="132" height="20" /><rect class="truth" x="305" y="87" width="130" height="18" /><rect class="detect" x="300" y="128" width="91" height="31" /><rect class="final" x="304" y="134" width="83" height="20" /><rect class="truth" x="305" y="135" width="82" height="18" /><rect class="detect" x="302" y="273" width="81" height="30" /><rect class="final" x="306" y="278" width="74" height="20" /><rect class="truth" x="306" y="279" width="73" height="18" /></svg></figure>
+    <div><small>01　/　normal</small><h2>双栏小票</h2>
+    <table><thead><tr><th>字段</th><th>标注值</th><th>初始 IoU</th><th>最终 IoU</th></tr></thead><tbody><tr><td>交易日期</td><td>2026-12-20</td><td>0.589</td><td class="good">0.886</td></tr><tr><td>小票号</td><td>000123</td><td>0.523</td><td class="good">0.889</td></tr><tr><td>实付</td><td>138.00</td><td>0.541</td><td class="good">0.888</td></tr></tbody></table>
+    <p>识别出 12 个文本区域，字符编辑距离 0。</p></div>
+  </section>
+<section>
+    <figure><img src="../testdata/conflict.png" alt="小计与实付"><svg aria-hidden="true"><rect class="detect" x="301" y="81" width="137" height="29" /><rect class="final" x="304" y="86" width="132" height="20" /><rect class="truth" x="305" y="87" width="130" height="18" /><rect class="detect" x="301" y="129" width="91" height="30" /><rect class="final" x="304" y="134" width="85" height="20" /><rect class="truth" x="305" y="135" width="83" height="18" /><rect class="detect" x="302" y="273" width="81" height="30" /><rect class="final" x="306" y="278" width="74" height="20" /><rect class="truth" x="306" y="279" width="73" height="18" /></svg></figure>
+    <div><small>02　/　conflict</small><h2>小计与实付</h2>
+    <table><thead><tr><th>字段</th><th>标注值</th><th>初始 IoU</th><th>最终 IoU</th></tr></thead><tbody><tr><td>交易日期</td><td>2026-12-20</td><td>0.589</td><td class="good">0.886</td></tr><tr><td>小票号</td><td>000124</td><td>0.547</td><td class="good">0.879</td></tr><tr><td>实付</td><td>138.00</td><td>0.541</td><td class="good">0.888</td></tr></tbody></table>
+    <p>识别出 12 个文本区域，字符编辑距离 0。</p></div>
+  </section>
+<section>
+    <figure><img src="../testdata/ocr/reordered.jpg" alt="字段换序"><svg aria-hidden="true"><rect class="detect" x="441" y="176" width="196" height="43" /><rect class="final" x="445" y="181" width="188" height="28" /><rect class="truth" x="446" y="182" width="186" height="26" /><rect class="detect" x="440" y="100" width="168" height="45" /><rect class="final" x="445" y="107" width="158" height="28" /><rect class="truth" x="446" y="108" width="156" height="26" /><rect class="detect" x="439" y="396" width="117" height="47" /><rect class="final" x="445" y="403" width="106" height="28" /><rect class="truth" x="446" y="404" width="104" height="26" /></svg></figure>
+    <div><small>03　/　reordered</small><h2>字段换序</h2>
+    <table><thead><tr><th>字段</th><th>标注值</th><th>初始 IoU</th><th>最终 IoU</th></tr></thead><tbody><tr><td>交易日期</td><td>2026-04-18</td><td>0.574</td><td class="good">0.919</td></tr><tr><td>小票号</td><td>00087152</td><td>0.537</td><td class="good">0.917</td></tr><tr><td>实付</td><td>237.80</td><td>0.492</td><td class="good">0.911</td></tr></tbody></table>
+    <p>识别出 12 个文本区域，字符编辑距离 0。</p></div>
+  </section>
+<section>
+    <figure><img src="../testdata/ocr/inline.png" alt="同行标签"><svg aria-hidden="true"><rect class="detect" x="156" y="62" width="146" height="34" /><rect class="final" x="156" y="66" width="144" height="27" /><rect class="truth" x="160" y="68" width="139" height="20" /><rect class="detect" x="133" y="110" width="105" height="31" /><rect class="final" x="133" y="112" width="104" height="26" /><rect class="truth" x="133" y="114" width="103" height="20" /><rect class="detect" x="106" y="248" width="67" height="31" /><rect class="final" x="106" y="250" width="66" height="26" /><rect class="truth" x="107" y="252" width="64" height="20" /></svg></figure>
+    <div><small>04　/　inline</small><h2>同行标签</h2>
+    <table><thead><tr><th>字段</th><th>标注值</th><th>初始 IoU</th><th>最终 IoU</th></tr></thead><tbody><tr><td>交易日期</td><td>2026-07-09</td><td>0.560</td><td class="good">0.715</td></tr><tr><td>小票号</td><td>0015067</td><td>0.633</td><td class="good">0.762</td></tr><tr><td>实付</td><td>76.00</td><td>0.616</td><td class="good">0.746</td></tr></tbody></table>
+    <p>识别出 6 个文本区域，字符编辑距离 0。</p></div>
+  </section>
+<section>
+    <figure><img src="../testdata/ocr/missing-paid.png" alt="实付空缺"><svg aria-hidden="true"><rect class="detect" x="344" y="90" width="174" height="40" /><rect class="final" x="349" y="96" width="165" height="25" /><rect class="truth" x="350" y="97" width="163" height="23" /><rect class="detect" x="344" y="153" width="113" height="43" /><rect class="final" x="348" y="160" width="105" height="25" /><rect class="truth" x="349" y="161" width="103" height="23" /></svg></figure>
+    <div><small>05　/　missing-paid</small><h2>实付空缺</h2>
+    <table><thead><tr><th>字段</th><th>标注值</th><th>初始 IoU</th><th>最终 IoU</th></tr></thead><tbody><tr><td>交易日期</td><td>2026-10-25</td><td>0.539</td><td class="good">0.909</td></tr><tr><td>小票号</td><td>000932</td><td>0.488</td><td class="good">0.902</td></tr><tr><td>实付</td><td colspan="3">空值保留</td></tr></tbody></table>
+    <p>识别出 11 个文本区域，字符编辑距离 0。</p></div>
+  </section></main>
+<p>IoU 是预测框与标注框的交集面积除以并集面积。最终 IoU 列用绿色标记原值一致且定位达标的字段。空字段单独检查误填。</p>
+<script>
+for(const img of document.images) {
+  const align = () => img.nextElementSibling.setAttribute("viewBox","0 0 "+img.naturalWidth+" "+img.naturalHeight);
+  if (img.complete) align(); else img.addEventListener("load",align);
+}
+</script></body></html>

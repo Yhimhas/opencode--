@@ -1,0 +1,15 @@
+{
+  // OpenCode-compatible declaration for in-memory protocol tests only.
+  "provider": {
+    "glm": {
+      "npm": "@ai-sdk/openai-compatible",
+      "options": { "baseURL": "https://open.bigmodel.cn/api/paas/v4" },
+      "models": {
+        "mock-receipt": {
+          "modalities": { "input": ["image", "text"], "output": ["text"] }
+        }
+      }
+    }
+  },
+  "model": "glm/mock-receipt"
+}

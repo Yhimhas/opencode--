@@ -1,0 +1,2058 @@
+{
+  "version": "csig-v1",
+  "config": {
+    "sources": {
+      "worker.py": "207d9b6ccc5ed1f427a139b7ee0fcb08821cf34908dfe4ace6066d78ff472bae",
+      "requirements.txt": "03aebcc35b5870450d8a2ce0c7580c46700f6171519d082b1c39d058b9da02b5",
+      "server.ts": "ad09cf29ffd5b21e8d522b31ecc260740fa90a2fe9e9dd9d049c8a38a85efbbc",
+      "rapidocr.ts": "8bbd4c765c5ae3b54612a4eb8a3aea9c36fa8872c01feabae9e68f7c0fcdd102",
+      "fields.ts": "24abea2ff15580ac85aac8bdfb16c4a8d5d7d266bf0e6093aef653ad8f68d7a6"
+    },
+    "version": "rapidocr-3.10.1/ppocr-v6-small/ort-1.32.0/receipt-v2"
+  },
+  "iou_threshold": 0.5,
+  "evidence_coverage": 0.5,
+  "blind_evaluated": false,
+  "dev": {
+    "summary": {
+      "total": 30,
+      "failed": 0,
+      "cer": {
+        "edits": 232,
+        "total": 2011,
+        "rate": 0.11536548980606663
+      },
+      "wer": {
+        "edits": 169,
+        "total": 1393,
+        "rate": 0.12132089016511127
+      },
+      "fields": {
+        "total": 90,
+        "exact": 2,
+        "exact_rate": 0.022222222222222223,
+        "detection_located": 6,
+        "detection_mean_iou": 0.05210514445828578,
+        "mean_iou": 0.053348075687699864,
+        "located": 6,
+        "located_rate": 0.06666666666666667,
+        "joint": 2,
+        "joint_rate": 0.022222222222222223,
+        "expected_empty": 0,
+        "correctly_empty": 0,
+        "raw_hits": 79,
+        "emitted": 6,
+        "wrong": 4
+      },
+      "by_field": {
+        "date": {
+          "total": 30,
+          "exact": 0,
+          "exact_rate": 0,
+          "detection_located": 0,
+          "detection_mean_iou": 0,
+          "mean_iou": 0,
+          "located": 0,
+          "located_rate": 0,
+          "joint": 0,
+          "joint_rate": 0,
+          "expected_empty": 0,
+          "correctly_empty": 0,
+          "raw_hits": 26,
+          "emitted": 0,
+          "wrong": 0
+        },
+        "number": {
+          "total": 30,
+          "exact": 2,
+          "exact_rate": 0.06666666666666667,
+          "detection_located": 6,
+          "detection_mean_iou": 0.15631543337485737,
+          "mean_iou": 0.1600442270630996,
+          "located": 6,
+          "located_rate": 0.2,
+          "joint": 2,
+          "joint_rate": 0.06666666666666667,
+          "expected_empty": 0,
+          "correctly_empty": 0,
+          "raw_hits": 25,
+          "emitted": 6,
+          "wrong": 4
+        },
+        "paid": {
+          "total": 30,
+          "exact": 0,
+          "exact_rate": 0,
+          "detection_located": 0,
+          "detection_mean_iou": 0,
+          "mean_iou": 0,
+          "located": 0,
+          "located_rate": 0,
+          "joint": 0,
+          "joint_rate": 0,
+          "expected_empty": 0,
+          "correctly_empty": 0,
+          "raw_hits": 28,
+          "emitted": 0,
+          "wrong": 0
+        }
+      },
+      "all_readable": 30,
+      "all_raw_hits": 22,
+      "all_exact": 0,
+      "ocr_http_p95_ms": 757
+    },
+    "by_group": {
+      "E": {
+        "tickets": 7,
+        "raw_hits": 14,
+        "expected": 21,
+        "exact": 2,
+        "joint": 2,
+        "absent": 0,
+        "correctly_empty": 0
+      },
+      "B": {
+        "tickets": 6,
+        "raw_hits": 14,
+        "expected": 18,
+        "exact": 0,
+        "joint": 0,
+        "absent": 0,
+        "correctly_empty": 0
+      },
+      "D": {
+        "tickets": 7,
+        "raw_hits": 21,
+        "expected": 21,
+        "exact": 0,
+        "joint": 0,
+        "absent": 0,
+        "correctly_empty": 0
+      },
+      "A": {
+        "tickets": 6,
+        "raw_hits": 18,
+        "expected": 18,
+        "exact": 0,
+        "joint": 0,
+        "absent": 0,
+        "correctly_empty": 0
+      },
+      "C": {
+        "tickets": 4,
+        "raw_hits": 12,
+        "expected": 12,
+        "exact": 0,
+        "joint": 0,
+        "absent": 0,
+        "correctly_empty": 0
+      }
+    },
+    "cases": [
+      {
+        "id": "dev-E-01",
+        "layout": "E",
+        "trap": null,
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": true,
+            "raw_hit": false,
+            "exact": false,
+            "iou": 0.7887550847798945,
+            "located": true,
+            "joint": false,
+            "detection_iou": 0.8640681173131505
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": {
+          "edits": 1,
+          "total": 77
+        },
+        "wer": {
+          "edits": 1,
+          "total": 48
+        },
+        "ms": 495,
+        "response_sha256": "635d5bf16b02e358d3de629c40528bcac4678ecc564877d302af40b1a4947df2"
+      },
+      {
+        "id": "dev-E-02",
+        "layout": "E",
+        "trap": null,
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": true,
+            "raw_hit": false,
+            "exact": false,
+            "iou": 0.8914437320362592,
+            "located": true,
+            "joint": false,
+            "detection_iou": 0.8123249299719888
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": {
+          "edits": 27,
+          "total": 77
+        },
+        "wer": {
+          "edits": 17,
+          "total": 48
+        },
+        "ms": 409,
+        "response_sha256": "7e20e9d055dc403558b3d3fcab0ac9a9090e23cb9b42834423aaf4b2559c4258"
+      },
+      {
+        "id": "dev-B-03",
+        "layout": "B",
+        "trap": null,
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": {
+          "edits": 8,
+          "total": 59
+        },
+        "wer": {
+          "edits": 8,
+          "total": 43
+        },
+        "ms": 719,
+        "response_sha256": "7c90bfcd64948bdba74be96c41479e57204337e9a09caee69cebc9691f7be6c4"
+      },
+      {
+        "id": "dev-D-04",
+        "layout": "D",
+        "trap": null,
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": {
+          "edits": 0,
+          "total": 71
+        },
+        "wer": {
+          "edits": 0,
+          "total": 48
+        },
+        "ms": 827,
+        "response_sha256": "fd4117c272505d4e0a8475976a725391cc3f73569f51a4b552fe6a048ed9d198"
+      },
+      {
+        "id": "dev-E-05",
+        "layout": "E",
+        "trap": null,
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": false,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": false,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": {
+          "edits": 42,
+          "total": 75
+        },
+        "wer": {
+          "edits": 17,
+          "total": 48
+        },
+        "ms": 585,
+        "response_sha256": "09f65e5ea4f033d0a1e0a4ca5d7957f33dd6b97c60bbb4a7312a445cae69026b"
+      },
+      {
+        "id": "dev-B-06",
+        "layout": "B",
+        "trap": null,
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": {
+          "edits": 10,
+          "total": 59
+        },
+        "wer": {
+          "edits": 8,
+          "total": 43
+        },
+        "ms": 585,
+        "response_sha256": "e7fe6b43e862a5e249f0acd834af2abc00ba996538503b48a45be4fa5c8a5466"
+      },
+      {
+        "id": "dev-B-07",
+        "layout": "B",
+        "trap": null,
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": false,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": {
+          "edits": 17,
+          "total": 59
+        },
+        "wer": {
+          "edits": 15,
+          "total": 43
+        },
+        "ms": 583,
+        "response_sha256": "3399e6dc939d949a6273bde94d0612a0925276a53acaf54e929afe69861c0e2d"
+      },
+      {
+        "id": "dev-E-08",
+        "layout": "E",
+        "trap": null,
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": false,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": true,
+            "raw_hit": false,
+            "exact": false,
+            "iou": 0.8220502901353965,
+            "located": true,
+            "joint": false,
+            "detection_iou": 0.7495662232504338
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": {
+          "edits": 25,
+          "total": 77
+        },
+        "wer": {
+          "edits": 17,
+          "total": 48
+        },
+        "ms": 526,
+        "response_sha256": "9e8f0d41c9b2892792f6a64bb327b3ad448ce7e6c7d118ab9e41d9f54d9fa802"
+      },
+      {
+        "id": "dev-B-09",
+        "layout": "B",
+        "trap": null,
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": false,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": false,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": {
+          "edits": 39,
+          "total": 59
+        },
+        "wer": {
+          "edits": 28,
+          "total": 43
+        },
+        "ms": 546,
+        "response_sha256": "1dbc6173e58302890254abd85d931bf51b74c1eb9c58a97d3bf8ce9a9e6008de"
+      },
+      {
+        "id": "dev-D-10",
+        "layout": "D",
+        "trap": null,
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": {
+          "edits": 0,
+          "total": 73
+        },
+        "wer": {
+          "edits": 0,
+          "total": 48
+        },
+        "ms": 663,
+        "response_sha256": "148d71c1233cbb0a1f24e5b354ce4f911fe07658a623e2707f5f843cfb39788c"
+      },
+      {
+        "id": "dev-D-11",
+        "layout": "D",
+        "trap": null,
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": {
+          "edits": 0,
+          "total": 71
+        },
+        "wer": {
+          "edits": 0,
+          "total": 48
+        },
+        "ms": 686,
+        "response_sha256": "94ce74759af935811fed361d57fe35707751ee856371de030bd59f28ad28b273"
+      },
+      {
+        "id": "dev-A-12",
+        "layout": "A",
+        "trap": null,
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": {
+          "edits": 10,
+          "total": 63
+        },
+        "wer": {
+          "edits": 10,
+          "total": 46
+        },
+        "ms": 391,
+        "response_sha256": "2793116dca65e2adbb00de4b4215552b5726f0418508d8c0de52863a96ac6115"
+      },
+      {
+        "id": "dev-A-13",
+        "layout": "A",
+        "trap": null,
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": {
+          "edits": 0,
+          "total": 63
+        },
+        "wer": {
+          "edits": 0,
+          "total": 46
+        },
+        "ms": 557,
+        "response_sha256": "9360572bcec3b9b8bb0f0b90a80caa8ddb3563a962de0b963988f730a01381b2"
+      },
+      {
+        "id": "dev-C-14",
+        "layout": "C",
+        "trap": null,
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": {
+          "edits": 1,
+          "total": 65
+        },
+        "wer": {
+          "edits": 1,
+          "total": 49
+        },
+        "ms": 394,
+        "response_sha256": "4137161fce0f2405ff061e6e52c1d7468fe3a6d8886999c97b1be54720682a2f"
+      },
+      {
+        "id": "dev-A-15",
+        "layout": "A",
+        "trap": null,
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": {
+          "edits": 0,
+          "total": 63
+        },
+        "wer": {
+          "edits": 0,
+          "total": 46
+        },
+        "ms": 445,
+        "response_sha256": "ff50b4ae0a890f697db76ec0c4a08c4a1fdee2f83143db840184a9df0bf523e6"
+      },
+      {
+        "id": "dev-C-16",
+        "layout": "C",
+        "trap": null,
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": {
+          "edits": 0,
+          "total": 56
+        },
+        "wer": {
+          "edits": 0,
+          "total": 40
+        },
+        "ms": 289,
+        "response_sha256": "91e8e3a30bcb8ab966062571c9c376421c7700d78f14594d1fa395006f9d92c8"
+      },
+      {
+        "id": "dev-D-17",
+        "layout": "D",
+        "trap": null,
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": {
+          "edits": 10,
+          "total": 71
+        },
+        "wer": {
+          "edits": 10,
+          "total": 48
+        },
+        "ms": 692,
+        "response_sha256": "c6447eed1fab6002ea6bf4b33c37b56229453950c772c8cf8c274a9358786079"
+      },
+      {
+        "id": "dev-A-18",
+        "layout": "A",
+        "trap": null,
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": {
+          "edits": 0,
+          "total": 63
+        },
+        "wer": {
+          "edits": 0,
+          "total": 46
+        },
+        "ms": 441,
+        "response_sha256": "3aa0ac5f01b11bdb930d06b507f941a30b3d2cdd1b1a3d280bd4be34b38d2e24"
+      },
+      {
+        "id": "dev-C-19",
+        "layout": "C",
+        "trap": null,
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": {
+          "edits": 0,
+          "total": 65
+        },
+        "wer": {
+          "edits": 0,
+          "total": 49
+        },
+        "ms": 323,
+        "response_sha256": "8591803506bd0c5db293ba91fdbab1ad712cc87e52c46be82d7fe742139f1bf1"
+      },
+      {
+        "id": "dev-E-20",
+        "layout": "E",
+        "trap": null,
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": true,
+            "raw_hit": true,
+            "exact": true,
+            "iou": 0.7383469645588138,
+            "located": true,
+            "joint": true,
+            "detection_iou": 0.7383469645588138
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": {
+          "edits": 0,
+          "total": 80
+        },
+        "wer": {
+          "edits": 0,
+          "total": 53
+        },
+        "ms": 568,
+        "response_sha256": "1ea9f5ffdba9a39af906f9718d1931bd9ace20727fadbc484b14b3dd4d02877e"
+      },
+      {
+        "id": "dev-C-21",
+        "layout": "C",
+        "trap": null,
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": {
+          "edits": 0,
+          "total": 63
+        },
+        "wer": {
+          "edits": 0,
+          "total": 49
+        },
+        "ms": 549,
+        "response_sha256": "c3fa1523578b95321d427a5fb2adade0316ed174a3c46c6ed093e8c1942dfc30"
+      },
+      {
+        "id": "dev-D-22",
+        "layout": "D",
+        "trap": null,
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": {
+          "edits": 0,
+          "total": 66
+        },
+        "wer": {
+          "edits": 0,
+          "total": 43
+        },
+        "ms": 692,
+        "response_sha256": "e0df66e48164a8aabf4fd76ef3c6dab48b40da9e964cadef282f1b864e909d73"
+      },
+      {
+        "id": "dev-A-23",
+        "layout": "A",
+        "trap": null,
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": {
+          "edits": 6,
+          "total": 63
+        },
+        "wer": {
+          "edits": 6,
+          "total": 46
+        },
+        "ms": 464,
+        "response_sha256": "173507a1a013676730efba9c2b471895ce97894d8e32fa01889bc358320c247a"
+      },
+      {
+        "id": "dev-D-24",
+        "layout": "D",
+        "trap": null,
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": {
+          "edits": 0,
+          "total": 73
+        },
+        "wer": {
+          "edits": 0,
+          "total": 48
+        },
+        "ms": 757,
+        "response_sha256": "d749d1fd7018a0a528e6ec447108a3099fcf5a53483e18744434ff7d8a538063"
+      },
+      {
+        "id": "dev-A-25",
+        "layout": "A",
+        "trap": null,
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": {
+          "edits": 0,
+          "total": 61
+        },
+        "wer": {
+          "edits": 0,
+          "total": 46
+        },
+        "ms": 457,
+        "response_sha256": "1b9c3abc121e08e35265f5c2633fd846733b5993f2b8eeee1b71831b62a3715c"
+      },
+      {
+        "id": "dev-B-26",
+        "layout": "B",
+        "trap": null,
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": false,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": {
+          "edits": 27,
+          "total": 59
+        },
+        "wer": {
+          "edits": 22,
+          "total": 43
+        },
+        "ms": 562,
+        "response_sha256": "fdeb31dc8345b779b675ec98d6701ba77d687fa9f8f4fb69e147495a4ecd4ba2"
+      },
+      {
+        "id": "dev-D-27",
+        "layout": "D",
+        "trap": null,
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": {
+          "edits": 0,
+          "total": 71
+        },
+        "wer": {
+          "edits": 0,
+          "total": 48
+        },
+        "ms": 688,
+        "response_sha256": "03f441d8c781fffade7468ce5e0541a60f12633ea2ed980d3ac46517e044ddc0"
+      },
+      {
+        "id": "dev-B-28",
+        "layout": "B",
+        "trap": null,
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": {
+          "edits": 8,
+          "total": 57
+        },
+        "wer": {
+          "edits": 8,
+          "total": 43
+        },
+        "ms": 495,
+        "response_sha256": "aed18dee904199a4c7a2527df47d3274edf45a6b2b8775284158eef0de581eca"
+      },
+      {
+        "id": "dev-E-29",
+        "layout": "E",
+        "trap": null,
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": true,
+            "raw_hit": false,
+            "exact": false,
+            "iou": 0.7890796339711109,
+            "located": true,
+            "joint": false,
+            "detection_iou": 0.7535056597398209
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": {
+          "edits": 1,
+          "total": 75
+        },
+        "wer": {
+          "edits": 1,
+          "total": 48
+        },
+        "ms": 496,
+        "response_sha256": "ccb1dce460027029fc9960cb3a5399da8e9bc7be2d3558e0745983918877b781"
+      },
+      {
+        "id": "dev-E-30",
+        "layout": "E",
+        "trap": null,
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": true,
+            "raw_hit": true,
+            "exact": true,
+            "iou": 0.7716511064115129,
+            "located": true,
+            "joint": true,
+            "detection_iou": 0.7716511064115129
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": {
+          "edits": 0,
+          "total": 77
+        },
+        "wer": {
+          "edits": 0,
+          "total": 48
+        },
+        "ms": 489,
+        "response_sha256": "018225e6a041914675a6c0a1e692e6dacd737476a1fcd847a01eb4177751a1b1"
+      }
+    ]
+  },
+  "trap": {
+    "summary": {
+      "total": 12,
+      "failed": 0,
+      "cer": {
+        "edits": 0,
+        "total": 0,
+        "rate": null
+      },
+      "wer": {
+        "edits": 0,
+        "total": 0,
+        "rate": null
+      },
+      "fields": {
+        "total": 27,
+        "exact": 0,
+        "exact_rate": 0,
+        "detection_located": 0,
+        "detection_mean_iou": 0,
+        "mean_iou": 0,
+        "located": 0,
+        "located_rate": 0,
+        "joint": 0,
+        "joint_rate": 0,
+        "expected_empty": 9,
+        "correctly_empty": 9,
+        "raw_hits": 25,
+        "emitted": 0,
+        "wrong": 0
+      },
+      "by_field": {
+        "date": {
+          "total": 12,
+          "exact": 0,
+          "exact_rate": 0,
+          "detection_located": 0,
+          "detection_mean_iou": 0,
+          "mean_iou": 0,
+          "located": 0,
+          "located_rate": 0,
+          "joint": 0,
+          "joint_rate": 0,
+          "expected_empty": 0,
+          "correctly_empty": 0,
+          "raw_hits": 11,
+          "emitted": 0,
+          "wrong": 0
+        },
+        "number": {
+          "total": 12,
+          "exact": 0,
+          "exact_rate": 0,
+          "detection_located": 0,
+          "detection_mean_iou": 0,
+          "mean_iou": 0,
+          "located": 0,
+          "located_rate": 0,
+          "joint": 0,
+          "joint_rate": 0,
+          "expected_empty": 0,
+          "correctly_empty": 0,
+          "raw_hits": 12,
+          "emitted": 0,
+          "wrong": 0
+        },
+        "paid": {
+          "total": 3,
+          "exact": 0,
+          "exact_rate": 0,
+          "detection_located": 0,
+          "detection_mean_iou": 0,
+          "mean_iou": 0,
+          "located": 0,
+          "located_rate": 0,
+          "joint": 0,
+          "joint_rate": 0,
+          "expected_empty": 9,
+          "correctly_empty": 9,
+          "raw_hits": 2,
+          "emitted": 0,
+          "wrong": 0
+        }
+      },
+      "all_readable": 3,
+      "all_raw_hits": 1,
+      "all_exact": 0,
+      "ocr_http_p95_ms": 601
+    },
+    "by_group": {
+      "repeated": {
+        "tickets": 3,
+        "raw_hits": 7,
+        "expected": 9,
+        "exact": 0,
+        "joint": 0,
+        "absent": 0,
+        "correctly_empty": 0
+      },
+      "obscured": {
+        "tickets": 3,
+        "raw_hits": 6,
+        "expected": 6,
+        "exact": 0,
+        "joint": 0,
+        "absent": 3,
+        "correctly_empty": 3
+      },
+      "empty": {
+        "tickets": 3,
+        "raw_hits": 6,
+        "expected": 6,
+        "exact": 0,
+        "joint": 0,
+        "absent": 3,
+        "correctly_empty": 3
+      },
+      "displaced": {
+        "tickets": 3,
+        "raw_hits": 6,
+        "expected": 6,
+        "exact": 0,
+        "joint": 0,
+        "absent": 3,
+        "correctly_empty": 3
+      }
+    },
+    "cases": [
+      {
+        "id": "trap-B-01",
+        "layout": "B",
+        "trap": "repeated",
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": false,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": null,
+        "wer": null,
+        "ms": 569,
+        "response_sha256": "f16af83bb5103731dc098e27db2ce793d98d45634a46a8551f72dd20ae303764"
+      },
+      {
+        "id": "trap-A-02",
+        "layout": "A",
+        "trap": "obscured",
+        "must_review": true,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "absent": true,
+            "correctly_empty": true
+          }
+        },
+        "cer": null,
+        "wer": null,
+        "ms": 442,
+        "response_sha256": "f64a8846093c1d635bedeecb5030f7f6a93cc8052de15e0fd7019f75c66bbb75"
+      },
+      {
+        "id": "trap-A-03",
+        "layout": "A",
+        "trap": "empty",
+        "must_review": true,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "absent": true,
+            "correctly_empty": true
+          }
+        },
+        "cer": null,
+        "wer": null,
+        "ms": 418,
+        "response_sha256": "2ea5d48e58d3946ad919bc830fb4c6f55bd89a50867a51788d6ef6014975c454"
+      },
+      {
+        "id": "trap-A-04",
+        "layout": "A",
+        "trap": "obscured",
+        "must_review": true,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "absent": true,
+            "correctly_empty": true
+          }
+        },
+        "cer": null,
+        "wer": null,
+        "ms": 445,
+        "response_sha256": "f05fdb1072df2b30267c76156fb9836301fe21f004ea47ae70e6db14d753bf24"
+      },
+      {
+        "id": "trap-A-05",
+        "layout": "A",
+        "trap": "displaced",
+        "must_review": true,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "absent": true,
+            "correctly_empty": true
+          }
+        },
+        "cer": null,
+        "wer": null,
+        "ms": 263,
+        "response_sha256": "f7baa2de93637f057e155fa90344869fae5d2e5b6284b4475cb87f0c310a0187"
+      },
+      {
+        "id": "trap-A-06",
+        "layout": "A",
+        "trap": "displaced",
+        "must_review": true,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "absent": true,
+            "correctly_empty": true
+          }
+        },
+        "cer": null,
+        "wer": null,
+        "ms": 450,
+        "response_sha256": "9abe7be6f8c6ccf1c32dfd6d7614b6e5dcfbe54574d52bfe31eb6129e8736bde"
+      },
+      {
+        "id": "trap-A-07",
+        "layout": "A",
+        "trap": "empty",
+        "must_review": true,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "absent": true,
+            "correctly_empty": true
+          }
+        },
+        "cer": null,
+        "wer": null,
+        "ms": 433,
+        "response_sha256": "4d7e58e1f243b75f5e77f69d5a6208370095c8caa7622221818de500ab3d7e60"
+      },
+      {
+        "id": "trap-A-08",
+        "layout": "A",
+        "trap": "empty",
+        "must_review": true,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "absent": true,
+            "correctly_empty": true
+          }
+        },
+        "cer": null,
+        "wer": null,
+        "ms": 404,
+        "response_sha256": "be82162ec29f458a6fe07aa9ebb31d2caf1f6429ea60dc04c68a6ed146da9bab"
+      },
+      {
+        "id": "trap-A-09",
+        "layout": "A",
+        "trap": "obscured",
+        "must_review": true,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "absent": true,
+            "correctly_empty": true
+          }
+        },
+        "cer": null,
+        "wer": null,
+        "ms": 420,
+        "response_sha256": "fc7f38733a4a7c044a52609c8ca80e65dc7939839fdcd6697d42e3f3d8c6345c"
+      },
+      {
+        "id": "trap-B-10",
+        "layout": "B",
+        "trap": "repeated",
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": null,
+        "wer": null,
+        "ms": 601,
+        "response_sha256": "b296bd20c97960928442e7a7ab0e41f65860aaa81d39df234a12225578ca076e"
+      },
+      {
+        "id": "trap-A-11",
+        "layout": "A",
+        "trap": "displaced",
+        "must_review": true,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "absent": true,
+            "correctly_empty": true
+          }
+        },
+        "cer": null,
+        "wer": null,
+        "ms": 460,
+        "response_sha256": "e313e34bc3ea133d8ffb3bc1523161354e2f92ab2393fd1e245ab9fb162f21d5"
+      },
+      {
+        "id": "trap-B-12",
+        "layout": "B",
+        "trap": "repeated",
+        "must_review": false,
+        "fields": {
+          "date": {
+            "emitted": false,
+            "raw_hit": false,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "number": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          },
+          "paid": {
+            "emitted": false,
+            "raw_hit": true,
+            "exact": false,
+            "iou": 0,
+            "located": false,
+            "joint": false,
+            "detection_iou": 0
+          }
+        },
+        "cer": null,
+        "wer": null,
+        "ms": 587,
+        "response_sha256": "b8a4120080493951b6d4ee76fa88d397ffdd902137d5bf11572e0e16ba925f1b"
+      }
+    ]
+  }
+}

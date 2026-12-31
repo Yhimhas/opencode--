@@ -2,3 +2,7 @@
 *.mjs text eol=lf
 /*.md text eol=lf
 /.github/workflows/*.yml text eol=lf
+# Frozen OCR reports hash the exact source bytes, including line endings.
+/selfagent/** text=auto eol=lf
+/selfagent/testdata/**/*.png binary
+/selfagent/testdata/**/*.jpg binary

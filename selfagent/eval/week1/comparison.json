@@ -1,0 +1,265 @@
+{
+  "split": "dev",
+  "mode": "exploratory_values_only",
+  "total": 30,
+  "fields": {
+    "date": {
+      "exact": 26,
+      "wrong": 0,
+      "missing": 4
+    },
+    "number": {
+      "exact": 25,
+      "wrong": 4,
+      "missing": 1
+    },
+    "paid": {
+      "exact": 22,
+      "wrong": 0,
+      "missing": 8
+    }
+  },
+  "allExact": 17,
+  "cases": [
+    {
+      "id": "dev-E-01",
+      "scores": {
+        "date": "exact",
+        "number": "wrong",
+        "paid": "exact"
+      }
+    },
+    {
+      "id": "dev-E-02",
+      "scores": {
+        "date": "exact",
+        "number": "wrong",
+        "paid": "exact"
+      }
+    },
+    {
+      "id": "dev-B-03",
+      "scores": {
+        "date": "exact",
+        "number": "exact",
+        "paid": "exact"
+      }
+    },
+    {
+      "id": "dev-D-04",
+      "scores": {
+        "date": "exact",
+        "number": "exact",
+        "paid": "exact"
+      }
+    },
+    {
+      "id": "dev-E-05",
+      "scores": {
+        "date": "missing",
+        "number": "missing",
+        "paid": "exact"
+      }
+    },
+    {
+      "id": "dev-B-06",
+      "scores": {
+        "date": "exact",
+        "number": "exact",
+        "paid": "exact"
+      }
+    },
+    {
+      "id": "dev-B-07",
+      "scores": {
+        "date": "exact",
+        "number": "exact",
+        "paid": "missing"
+      }
+    },
+    {
+      "id": "dev-E-08",
+      "scores": {
+        "date": "missing",
+        "number": "wrong",
+        "paid": "exact"
+      }
+    },
+    {
+      "id": "dev-B-09",
+      "scores": {
+        "date": "missing",
+        "number": "exact",
+        "paid": "missing"
+      }
+    },
+    {
+      "id": "dev-D-10",
+      "scores": {
+        "date": "exact",
+        "number": "exact",
+        "paid": "exact"
+      }
+    },
+    {
+      "id": "dev-D-11",
+      "scores": {
+        "date": "exact",
+        "number": "exact",
+        "paid": "exact"
+      }
+    },
+    {
+      "id": "dev-A-12",
+      "scores": {
+        "date": "exact",
+        "number": "exact",
+        "paid": "missing"
+      }
+    },
+    {
+      "id": "dev-A-13",
+      "scores": {
+        "date": "exact",
+        "number": "exact",
+        "paid": "exact"
+      }
+    },
+    {
+      "id": "dev-C-14",
+      "scores": {
+        "date": "exact",
+        "number": "exact",
+        "paid": "exact"
+      }
+    },
+    {
+      "id": "dev-A-15",
+      "scores": {
+        "date": "exact",
+        "number": "exact",
+        "paid": "missing"
+      }
+    },
+    {
+      "id": "dev-C-16",
+      "scores": {
+        "date": "exact",
+        "number": "exact",
+        "paid": "exact"
+      }
+    },
+    {
+      "id": "dev-D-17",
+      "scores": {
+        "date": "exact",
+        "number": "exact",
+        "paid": "exact"
+      }
+    },
+    {
+      "id": "dev-A-18",
+      "scores": {
+        "date": "exact",
+        "number": "exact",
+        "paid": "missing"
+      }
+    },
+    {
+      "id": "dev-C-19",
+      "scores": {
+        "date": "exact",
+        "number": "exact",
+        "paid": "exact"
+      }
+    },
+    {
+      "id": "dev-E-20",
+      "scores": {
+        "date": "exact",
+        "number": "exact",
+        "paid": "exact"
+      }
+    },
+    {
+      "id": "dev-C-21",
+      "scores": {
+        "date": "exact",
+        "number": "exact",
+        "paid": "exact"
+      }
+    },
+    {
+      "id": "dev-D-22",
+      "scores": {
+        "date": "exact",
+        "number": "exact",
+        "paid": "exact"
+      }
+    },
+    {
+      "id": "dev-A-23",
+      "scores": {
+        "date": "exact",
+        "number": "exact",
+        "paid": "missing"
+      }
+    },
+    {
+      "id": "dev-D-24",
+      "scores": {
+        "date": "exact",
+        "number": "exact",
+        "paid": "exact"
+      }
+    },
+    {
+      "id": "dev-A-25",
+      "scores": {
+        "date": "exact",
+        "number": "exact",
+        "paid": "missing"
+      }
+    },
+    {
+      "id": "dev-B-26",
+      "scores": {
+        "date": "missing",
+        "number": "exact",
+        "paid": "missing"
+      }
+    },
+    {
+      "id": "dev-D-27",
+      "scores": {
+        "date": "exact",
+        "number": "exact",
+        "paid": "exact"
+      }
+    },
+    {
+      "id": "dev-B-28",
+      "scores": {
+        "date": "exact",
+        "number": "exact",
+        "paid": "exact"
+      }
+    },
+    {
+      "id": "dev-E-29",
+      "scores": {
+        "date": "exact",
+        "number": "wrong",
+        "paid": "exact"
+      }
+    },
+    {
+      "id": "dev-E-30",
+      "scores": {
+        "date": "exact",
+        "number": "exact",
+        "paid": "exact"
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+name: selfagent
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: selfagent
+      POSTGRES_DB: selfagent
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U selfagent -d selfagent"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    networks: [private]
+  ocr:
+    build: ./services/ocr
+    restart: "on-failure:3"
+    environment:
+      OCR_BIND: 0.0.0.0
+      OCR_ENGINE: rapidocr
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [private]
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+      ocr:
+        condition: service_healthy
+    environment:
+      STORE: postgres
+      CONTAINER_BIND: "true"
+      API_TOKEN: ${API_TOKEN:?set API_TOKEN in .env}
+      DATABASE_URL: postgres://selfagent:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/selfagent?sslmode=disable
+      OCR_URL: http://ocr:3000
+      IMAGE_RETENTION: ${IMAGE_RETENTION:-24h}
+      ENABLE_CORRECTION: "false"
+      ALLOW_CLOUD: "false"
+      MODEL_BUDGET_CENTS: "0"
+      VLM_MODE: "${VLM_MODE:-fixture}"
+      VLM_MODEL: "${VLM_MODEL:-}"
+      VLM_TIMEOUT: "${VLM_TIMEOUT:-3s}"
+      VLM_MAX_TOKENS: "${VLM_MAX_TOKENS:-512}"
+      MOCK_BUDGET_CENTS: "${MOCK_BUDGET_CENTS:-100}"
+      MOCK_MAX_CALLS: "${MOCK_MAX_CALLS:-1}"
+      MOCK_JOB_TIMEOUT_SECONDS: "${MOCK_JOB_TIMEOUT_SECONDS:-20}"
+      MOCK_RESPONSE_DELAY: "${MOCK_RESPONSE_DELAY:-0s}"
+    ports:
+      - "127.0.0.1:8080:8080"
+    networks: [private, local]
+networks:
+  private:
+    internal: true
+  local: {}
+volumes:
+  pgdata: {}

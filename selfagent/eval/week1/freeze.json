@@ -1,0 +1,47 @@
+{
+  "archive_sha256": "4c6594505898d7efd614a82424326e790c69a9e2f51acbd7c5b83a063ee0ed94",
+  "blind_zip_sha256": "882b52e2ff5e0d044538240050a2b087e817a1e284d6774ab122d4352d199202",
+  "dataset": "senioraitest/Chinese-English-Training-Dataset-for-Shopping-Receipt-Information",
+  "manifest_sha256": {
+    "blind": "a45330fb513f5e4d1be610b350b354fa9af9f7df34c5cc5ae25af18a98fe6bf7",
+    "dev": "51b872e02240b9bc20f77f4183e7301119b49a4dc5e7c3ea74217793843229aa",
+    "trap": "9b19a9f0312f7fec2ef52d5c055f0f663565793836a41aceed7ef7034903f7f1"
+  },
+  "selection": {
+    "duplicate_serial": 1,
+    "eligible_A": 27,
+    "eligible_B": 23,
+    "eligible_C": 11,
+    "eligible_D": 96,
+    "eligible_E": 34,
+    "missing_ambiguous_or_mismatch": 153,
+    "outside_layouts": 1060
+  },
+  "splits": {
+    "blind": {
+      "A": 6,
+      "B": 6,
+      "C": 4,
+      "D": 7,
+      "E": 7
+    },
+    "dev": {
+      "A": 6,
+      "B": 6,
+      "C": 4,
+      "D": 7,
+      "E": 7
+    },
+    "trap": {
+      "A": 9,
+      "B": 3
+    }
+  },
+  "traps": {
+    "displaced": 3,
+    "empty": 3,
+    "obscured": 3,
+    "repeated": 3
+  },
+  "version": "csig-v1"
+}

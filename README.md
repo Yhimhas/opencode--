@@ -12,9 +12,14 @@ This project is not built by the OpenCode team and is not affiliated with OpenCo
 
 这个仓库包含 harness 和 OCR 代码。`opencode-src-fresh` 在 Git 忽略列表中，克隆后需要另外准备 OpenCode 主源码才能运行集成脚本。离线配置检查可在仓库根目录直接执行。
 
+## SELFAGENT 中文购物小票核验
+
+[SELFAGENT](selfagent/README.md) 是独立的 Go 模块，包含 OCR 服务、核验流程、模拟费用账本和评测脚本。使用 Go 1.25+ 和 Node.js 24.2+ 在仓库根目录运行 `npm run selfagent:test`。默认测试无需模型密钥或私有小票。启动服务和运行评测前先执行 `Set-Location .\selfagent`。
+
 ## 目录说明
 
-- `opencode-src-fresh`：主源码目录（核心开发区）
+- `selfagent/`：小票核验项目，包含独立的 Go 和 Docker Compose 配置
+- `opencode-src-fresh`：OpenCode 集成脚本的目标源码目录
 - `opencode-harness-kit`：harness 套件（规范、Skills、MCP 策略、守护配置）
 - `scripts/integrate-into-opencode.mjs`：将 harness 资产合并到目标源码目录
 
